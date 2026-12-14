@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/all.min.css">
+    <link rel="stylesheet" href="../css/loginStyle.css">
+    <link rel="stylesheet" href="../css/unifi.css">
+    <link rel="shortcut icon" href="../images/logo.png" type="image/x-icon">
+    <title>login</title>
+</head>
+<body>
+    <div class="log-container">
+        <form onsubmit="return false"  class="login-form">
+            <h1>الدخول الى لوحة التحكم</h1>
+            <div class="input-cont username">
+                <i class="fa-solid fa-user left"></i>
+                <input required type="text" class="input" name="username" placeholder="Username">
+                <span class="err-msg">اسم المستخدم غير صحيح</span>
+            </div>
+            <div class="input-cont password">
+                <i class="fa-solid fa-key left"></i>
+                <input required type="password" class="input" name="password" placeholder="Password">
+                <i class="fa-solid fa-eye right"></i>
+                <span class="err-msg">كلمة المرور غير صحيحة</span>
+            </div>
+            <button class="confirm" type="submit">تسحيل الدخول</button>
+        </form>
+    </div>
+    <script src="../JS/login.js"></script>
+</body>
+</html>

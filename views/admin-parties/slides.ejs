@@ -1,0 +1,64 @@
+<div class="section slides" id="slides">
+    <div class="card-container">
+        <% for(let slide of slides){ %> 
+        <div class="card" id="<%= slide.id %>" title="عرض الاعلان" link="<%= slide.path %>">
+            <div class="img">
+                <img src="Slides/<%= slide.path %>" alt="<%= slide.name %>" >
+            </div>
+            <div class="text">
+                <h2><%= slide.name %></h2>
+            </div>
+        </div>
+        <% } %> 
+    </div>
+    <div class="sl-prev">
+        <div class="img">
+            <img >
+        </div>
+        <div class="text">
+            <h2></h2>
+        </div>
+        <span class="sl delete" title="حذف">حذف</span>
+        <span class="sl edit" title="تعديل">تعديل</span>
+    </div>
+    <ul class="add" title="اضافة اعلان">
+        <i class="fa-solid fa-plus"></i>
+    </ul>
+    <form onsubmit="return false" class="form add">
+        <div class="upload-file">
+            <label for="upload">
+                <span>اقل طول: 545px</span>
+                <span>اقل عرض: 1050px</span>
+            </label>
+            <input required type="file" id="upload" accept="image/*" class="upload" placeholder="صورة مستطيلة">
+        </div>
+        <input required type="text" placeholder="اسم الاعلان">
+        <div class="btns">
+            <button class="confirm">إضافة الإعلان</button>
+            <button class="cancle">إلغاء</button>
+        </div>
+    </form>
+    <div class="form form-delete">
+        <h4>
+            هل تريد حذف هذا الاعلان
+        </h4>
+        <div class="btns">
+            <button type="submit" id="cancle-btn">الغاء</button>
+            <button type="submit" id="delete-btn">تأكيد</button>
+        </div>
+    </div>
+    <form class="form edit">
+        <div class="upload-file">
+            <label for="editUpload">
+                <img>
+            </label>
+            <input type="file" id="editUpload" accept="image/*" class="upload" placeholder="صورة مستطيلة">
+        </div>
+        <input type="text" placeholder="اسم الاعلان">
+        <div class="btns">
+            <button class="confirm">تعديل الإعلان</button>
+            <button class="cancle">إلغاء</button>
+        </div>
+    </form>
+    <div class="disabled"></div>
+</div>

@@ -1,0 +1,92 @@
+.log-container{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--second-color);
+}
+
+
+.login-form{
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    border: 1px solid var(--disable-color);
+    border-radius: 4px;
+    padding: 35px 18px;
+    background-color: transparent;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 30px 60px -12px inset, rgba(0, 0, 0, 0.3) 0px 18px 36px -18px inset;
+}
+h1{
+    width: 100%;
+    color: var(--disable-color);
+    font-size: medium;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.input{
+    padding: 5px 20px;
+    outline: none;
+    border: none;
+    background-color: transparent;
+    border-bottom: 1px solid var(--disable-color);
+    transition: var(--main-transtion);
+    color: #fff;
+}
+.input:focus{
+    border-bottom-color: #fff;
+}
+.input-cont{
+    position: relative;
+    padding: 20px 0;
+}
+.input-cont i{
+    position: absolute;
+    font-size: small;
+    color: var(--disable-color);
+    top: 50%;
+    transform: translateY(-50%);
+
+}
+.input-cont i.fa-eye{
+    cursor: pointer;
+}
+.input-cont i.right{
+    right: 4px;
+}
+.input-cont i.left{
+    left: 1px;
+}
+button{
+    padding: 10px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--disable-color);
+    background: transparent;
+    color: var(--disable-color);
+    font-weight: bold;
+    margin-top: 20px;
+    transition: var(--main-transtion);
+    cursor: pointer;
+}
+button:hover{
+    border-color: #fff;
+    color: #fff;
+}
+
+.err-msg{
+    position: absolute;
+    display: none;
+    font-size: 15px;
+    font-weight: bold;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -5px;
+    width: 100%;
+    color: red;
+    text-align: center;
+    transition: var(--main-transtion);
+}
+.err-msg.active{
+    display: inline;
+}

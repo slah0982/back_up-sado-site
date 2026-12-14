@@ -1,0 +1,90 @@
+<div class="section emails" id="emails">
+    <div class="bar">
+        <form onsubmit="return false">
+            <input type="text" name="search" placeholder="ابحث">
+        </form>
+        <% if(currentUser.power === 'admin'){ %> 
+            <div class="multi-options">
+                <span class="cancle">
+                    <i class="fa fa-times" aria-hidden="true"></i>
+                    الغاء
+                </span>
+                <span class="delete-many">
+                    <i class="fa fa-trash"></i>
+                    حذف
+                </span>
+                <span class="select-all">
+                    <input class="sleect-all" type="checkbox" name="sleectAll" id="sleect-all">
+                    <label class="sleect-all" for="sleect-all">تحديد الكل</label>
+                </span>
+            </div>
+        <% } %> 
+    </div>
+    <ul class="headers">
+        <li>الاسم</li>
+        <li>الإميل او الهاتف</li>
+        <li>نوع</li>
+    </ul>
+    <div class="data-container">
+        <% for (let email of emails) { %>
+        <ul class="data" id="<%=email.id%>" data-date="<%=email.updatedAt%>">
+            <li class="name"><%=email.firstName%> <%= email.secondName %> </li>
+            <li class="email" id="<%=email.email%>"><%=email.email%></li>
+            <li class="type" id="<%=email.type%>"><%=email.type%></li>
+            <% if(currentUser.power === 'admin'){ %> 
+            <span class="options" id="options">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+                <ul class="menu">
+                    <li class="delete" id="delete">
+                        <i class="fa fa-trash"></i>
+                        حذف
+                    </li>
+                    <li class="select" id="select">
+                        <i class="fa fa-check" aria-hidden="true"></i>
+                        تحديد
+                    </li>
+                </ul>
+            </span>
+            <% } %> 
+            <p class="addInfo" style="display: none;"><%= email.addInfo %></p>
+            <div class="over-lay" id="<%=email.id%>"></div>
+        </ul>
+        <% }%>
+    </div>
+    <div class="email-datial">
+        <div class="back"><i class="fa-solid fa-arrow-left"></i></div>
+        <div class="info">
+            <h2 class="name">
+                <span>الاسم : </span>
+                <span class="data name"></span>
+            </h2>
+            <h2 class="contact">
+                <span>الإميل : </span>
+                <span class="data email"> </span>
+            </h2>
+            <h2 class="typeServ">
+                <span>نوع الخدمة : </span>
+                <span class="data type"> </span>
+            </h2>
+            
+            <p>
+                <span>تاريخ الارسال : </span>
+                <span class="data date"></span>
+            </p>
+        </div>
+        <div class="content">
+            <p class="data addInfo"> </p>
+        </div>
+    </div>
+    <div class="form form-delete">
+        <h4>
+            هل تريد حذف هذا الإميل
+        </h4>
+        <div class="btns">
+            <button type="submit" id="cancle-btn">الغاء</button>
+            <button type="submit" id="delete-btn">حذف</button>
+        </div>
+    </div>
+    <div class="disabled"></div>
+    <div class="form end-msg"></div>
+</div>

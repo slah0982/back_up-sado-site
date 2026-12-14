@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/unifi.css">
+    <link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
+    <!-- google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@1&display=swap" rel="stylesheet">
+    <title>شـركـة سـادو | الاتصالات والتقنية</title>
+</head>
+<body>
+    <!-- start header  -->
+    <header>
+        <ul class="accounts">
+            <a href="http://my.btt.ly/" title="الدخول الي حسابك" target="_blank">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            </a>
+            <li>
+                <a href="https://www.facebook.com/<%=settings.facePage%>"
+                    target="_blank"
+                    title="شركة سادو للا تصالات والتقنية">
+                        <i class="fa-brands fa-facebook"></i>
+                </a>
+            </li>
+            <li><a>
+                <i class="fa-solid fa-moon dark mode active" id="dark" title="الوضع الداكن"></i>
+                <img class="mode" id="light" title="الوضع الفاتح" src="./images/sun.png">
+            </a></li>
+        </ul>
+        <nav>
+            <a href="#landing"><li> الرئسية </li></a>
+            <a href="#services"><li>الخدمات</li></a>
+            <a href="#packages"><li>باقات المنزلي</li></a>
+            <a href="#about-us"><li>من نحن</li></a>
+            <a href="#location"><li>عنوان الشركة</li></a>
+            <a href="#contact-us"><li>تواصل معنا</li></a>
+        </nav>
+        <div class="hum-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+            <div class="hum-overlay"></div>
+        </div>
+        <a href="/">
+        <div class="logo">
+            <img src="images/sadologosmall.png" alt="sado">
+        </div>
+        </a>
+    </header>
+    <%- include("./home-parties/landing.ejs") %> 
+    <%- include("./home-parties/services.ejs") %> 
+    <%- include("./home-parties/packages") %> 
+    <%- include("./home-parties/aboutUs.ejs") %> 
+    <%- include("./home-parties/location.ejs") %> 
+    <%- include("./home-parties/contactUs.ejs") %> 
+    <%- include("./home-parties/footer.ejs") %> 
+    <script src="JS/main.js"></script>
+</body>
+</html>

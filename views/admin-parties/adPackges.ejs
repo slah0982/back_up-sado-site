@@ -1,0 +1,163 @@
+
+
+<div class="section packges" id="packges">
+    <div class="header">
+        <select name="filter" id="filter">
+            <option value="all"> الكل</option>
+            <% const pkgTypes = settings.pkgTypes || [] %> 
+            <% for(let type of pkgTypes) {%> 
+                <option value="<%= type.type %>"><%= type.type %></option>
+            <% } %> 
+        </select>
+    </div>
+    <div class="card-container">
+        <% for (let pkg of pkgs){ %> 
+            <div class="card data" id="<%=pkg.id %>" type="<%= pkg.type %>">
+                <% if(pkg.name){ %> 
+                    <h1 class="name prop">
+                        <span class="value"><%=pkg.name %> </span>
+                    </h1>
+                <% } %>
+                <% if(pkg.speed){ %> 
+                    <li class="speed prop">
+                        <div class="img">
+                            <img src="images/download.png" alt="download">
+                        </div>
+                        <div class="text">
+                            <h4 class="value"><%=pkg.speed %> </h4>
+                            <p>السرعة</p>
+                        </div>
+                    </li>
+                <% } %> 
+                <% if(pkg.capacity){ %> 
+                    <li class="capacity prop">
+                        <div class="img">
+                            <i class="fa-solid fa-wifi"></i>
+                        </div>
+                        <div class="text">
+                            <h4 class="value"><%=pkg.capacity %> </h4>
+                            <p>الحصة</p>
+                    </li>
+                <% } %> 
+                <% if(pkg.bonasGiga){ %> 
+                    <li class="bonasGiga prop">
+                        <div class="img">
+                            <img src="images/add.png" alt="add">
+                        </div>
+                        <div class="text">
+                            <h4 class="value"><%=pkg.bonasGiga %> </h4>
+                            <p>سعر القيقا الاضافية</p>
+                    </li>
+                <% } %> 
+                <% if(pkg.lifeTime){ %> 
+                    <li class="lifeTime prop">
+                        <div class="img">
+                            <img src="images/back-in-time.png" alt="back-in-time">
+                        </div>
+                        <div class="text">
+                            <h4 class="value"><%=pkg.lifeTime %> </h4>
+                            <p>الصلاحية</p>
+                    </li>
+                <% } %> 
+                <% if(pkg.freeTime){ %> 
+                    <li class="freeTime prop">
+                        <div class="img">
+                            <img src="images/time-left.png" alt="time-left">
+                        </div>
+                        <div class="text">
+                            <h4 class="value"><%=pkg.freeTime %> </h4>
+                            <p>الساعات المجانية</p>
+                    </li>
+                <% } %> 
+                <% if(pkg.price){ %> 
+                    <h3 class="price prop">
+                        <span class="value"><%=pkg.price %> </span>
+                    </h3>
+                <% } %> 
+                <span class="edit" id="edit">تعديل</span>
+                <span class="delete" id="delete">حذف</span>
+            </div>
+        <% } %> 
+        <!-- add form -->
+        <div class="form add-pkg-form">
+            <div class="row">
+                <div class="col">
+                    <label>اسم الباقة</label>
+                    <input required type="text" name="name">
+                    <label>السعر</label>
+                    <input required type="text" name="price">
+                    <label>السرعة</label>
+                    <input type="text" name="speed">
+                    <label>الحصة</label>
+                    <input type="text" name="capacity">
+                </div>
+                <div class="col">
+                    <label>سعر القيقا الاضافية</label>
+                    <input type="text" name="bonas-giga">
+                    <label>الصلحية</label>
+                    <input type="text" name="life-time">
+                    <label>الساعات المجانية</label>
+                    <input class="denger" type="text" name="free-time">
+                    <label>نوع الباقة</label>
+                    <select name="pkg-type" id="pkg-type">
+                        <% for(let type of pkgTypes) {%> 
+                        <option value="<%= type.type %>"><%= type.type %> </option>
+                        <% } %> 
+                    </select>
+                </div>
+            </div>
+            <div class="btns">
+                <button type="submit" class="cancle-btn">الغاء</button>
+                <button type="submit" class="confirm-add-btn">إضافة</button>
+            </div>
+        </div>
+        <!-- delete form -->
+        <div class="form form-delete">
+            <h4>
+                هل تريد حذف هذه الباقة
+            </h4>
+            <div class="btns">
+                <button type="submit" id="cancle-btn">الغاء</button>
+                <button type="submit" id="delete-btn">حذف</button>
+            </div>
+        </div>
+        <!-- edit form -->
+        <div class="form edit-pkg-form">
+            <div class="row">
+                <div class="col">
+                    <label>اسم الباقة</label>
+                    <input required type="text" name="name">
+                    <label>السعر</label>
+                    <input required type="text" name="price">
+                    <label>السرعة</label>
+                    <input type="text" name="speed">
+                    <label>الحصة</label>
+                    <input type="text" name="capacity">
+                </div>
+                <div class="col">
+                    <label>سعر القيقا الاضافية</label>
+                    <input type="text" name="bonasGiga">
+                    <label>الصلحية</label>
+                    <input type="text" name="lifTime">
+                    <label>الساعات المجانية</label>
+                    <input class="denger" type="text" name="freeTime">
+                    <label>نوع الباقة</label>
+                    <select name="pkgType" id="pkgType">
+                        <% for(let type of pkgTypes) {%> 
+                            <option value="<%= type.type %>"><%= type.type %> </option>
+                        <% } %> 
+                    </select>
+                </div>
+            </div>
+            <div class="btns">
+                <button type="submit" class="cancle-btn">الغاء</button>
+                <button type="submit" class="confirm-edit-btn">تعديل</button>
+            </div>
+        </div>
+        <ul class="add" id="add" title="إضافة باقة جديد">
+            <i class="fa-solid fa-plus"></i>
+        </ul>
+        <div class="disabled"></div>
+    </div>
+    <script src="JS/admin-static/pkg-static.js"></script>
+</div>

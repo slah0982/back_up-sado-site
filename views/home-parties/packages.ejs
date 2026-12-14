@@ -1,0 +1,168 @@
+<% 
+// there is a types don't have pkgs
+let avalibleType = []
+let pkgstypes = settings.pkgTypes || []
+pkgstypes.forEach(type => {
+    pkgs.forEach(pkg => {
+        if (pkg.type === type.type && !avalibleType.includes(type.type)) {
+            avalibleType.push(type.type)
+        }
+    });
+});
+
+//active type
+let actvType = avalibleType[0]
+avalibleType.splice(0,1)
+
+%> 
+
+<div class="packages" id="packages">
+    <h1 class="main-heading">باقات المنزلي </h1>
+    <% //if there is packages %> 
+    <ul class="pkg-header">
+        <li class="active"><%= actvType %></li>
+        <% for(let type of avalibleType){ %> 
+        <li> <%= type %> </li>
+        <% } %> 
+    </ul>
+    <div class="active container" type="<%= actvType %>">
+        <% for (let pkg of pkgs){ %> 
+            <% if(pkg.type === actvType){ %> 
+                <div class="card data" id="<%=pkg.id %>">
+                    <% if(pkg.name){ %> 
+                        <h1 class="name prop">
+                            <span class="value"><%=pkg.name %> </span>
+                        </h1>
+                    <% } %>
+                    <% if(pkg.speed){ %> 
+                        <li class="speed prop">
+                            <div class="img">
+                                <img src="images/download.png" alt="download">
+                            </div>
+                            <div class="text">
+                                <h4 class="value"><%=pkg.speed %> </h4>
+                                <p>السرعة</p>
+                            </div>
+                        </li>
+                    <% } %> 
+                    <% if(pkg.capacity){ %> 
+                        <li class="capacity prop">
+                            <div class="img">
+                                <i class="fa-solid fa-wifi"></i>
+                            </div>
+                            <div class="text">
+                                <h4 class="value"><%=pkg.capacity %> </h4>
+                                <p>الحصة</p>
+                        </li>
+                    <% } %> 
+                    <% if(pkg.bonasGiga){ %> 
+                        <li class="bonasGiga prop">
+                            <div class="img">
+                                <img src="images/add.png" alt="add">
+                            </div>
+                            <div class="text">
+                                <h4 class="value"><%=pkg.bonasGiga %> </h4>
+                                <p>سعر القيقا الاضافية</p>
+                        </li>
+                    <% } %> 
+                    <% if(pkg.lifeTime){ %> 
+                        <li class="lifeTime prop">
+                            <div class="img">
+                                <img src="images/back-in-time.png" alt="back-in-time">
+                            </div>
+                            <div class="text">
+                                <h4 class="value"><%=pkg.lifeTime %> </h4>
+                                <p>الصلاحية</p>
+                        </li>
+                    <% } %> 
+                    <% if(pkg.freeTime){ %> 
+                        <li class="freeTime prop">
+                            <div class="img">
+                                <img src="images/time-left.png" alt="time-left">
+                            </div>
+                            <div class="text">
+                                <h4 class="value"><%=pkg.freeTime %> </h4>
+                                <p>الساعات المجانية</p>
+                        </li>
+                    <% } %> 
+                    <% if(pkg.price){ %> 
+                        <h3 class="price prop">
+                            <span class="value"><%=pkg.price %> </span>
+                        </h3>
+                    <% } %> 
+                </div>
+            <% } %> 
+        <% } %> 
+    </div>
+    <% avalibleType.forEach(type=>{%>
+        <div class="container" type="<%= type %>">
+            <% for (let pkg of pkgs){ %> 
+                <% if(pkg.type === type){ %> 
+                    <div class="card data" id="<%=pkg._id %>">
+                        <% if(pkg.name){ %> 
+                            <h1 class="name prop">
+                                <span class="value"><%=pkg.name %> </span>
+                            </h1>
+                        <% } %>
+                        <% if(pkg.speed){ %> 
+                            <li class="speed prop">
+                                <div class="img">
+                                    <img src="images/download.png" alt="download">
+                                </div>
+                                <div class="text">
+                                    <h4 class="value"><%=pkg.speed %> </h4>
+                                    <p>السرعة</p>
+                                </div>
+                            </li>
+                        <% } %> 
+                        <% if(pkg.capacity){ %> 
+                            <li class="capacity prop">
+                                <div class="img">
+                                    <i class="fa-solid fa-wifi"></i>
+                                </div>
+                                <div class="text">
+                                    <h4 class="value"><%=pkg.capacity %> </h4>
+                                    <p>الحصة</p>
+                            </li>
+                        <% } %> 
+                        <% if(pkg.bonasGiga){ %> 
+                            <li class="bonasGiga prop">
+                                <div class="img">
+                                    <img src="images/add.png" alt="add">
+                                </div>
+                                <div class="text">
+                                    <h4 class="value"><%=pkg.bonasGiga %> </h4>
+                                    <p>سعر القيقا الاضافية</p>
+                            </li>
+                        <% } %> 
+                        <% if(pkg.lifeTime){ %> 
+                            <li class="lifeTime prop">
+                                <div class="img">
+                                    <img src="images/back-in-time.png" alt="back-in-time">
+                                </div>
+                                <div class="text">
+                                    <h4 class="value"><%=pkg.lifeTime %> </h4>
+                                    <p>الصلاحية</p>
+                            </li>
+                        <% } %> 
+                        <% if(pkg.freeTime){ %> 
+                            <li class="freeTime prop">
+                                <div class="img">
+                                    <img src="images/time-left.png" alt="time-left">
+                                </div>
+                                <div class="text">
+                                    <h4 class="value"><%=pkg.freeTime %> </h4>
+                                    <p>الساعات المجانية</p>
+                            </li>
+                        <% } %> 
+                        <% if(pkg.price){ %> 
+                            <h3 class="price prop">
+                                <span class="value"><%=pkg.price %> </span>
+                            </h3>
+                        <% } %> 
+                    </div>
+                <% } %> 
+            <% } %> 
+        </div>
+    <% }) %>
+</div>

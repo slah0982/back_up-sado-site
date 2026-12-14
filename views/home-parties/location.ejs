@@ -1,0 +1,218 @@
+<link rel="stylesheet" href="./JS/leaflet/leaflet.css" integrity="sha512-hoalWLoI8r4UszCkZ5kL8vayOGVae1oxXe/2A4AO6J9+580uKHDO3JdHb7NzwwzK5xr/Fs0W40kiNHxM9vyTtQ==" crossorigin="" />
+
+<div class="location" id="location">
+    <h1 class="main-heading">عنوان الشركة</h1>
+    <ul>
+        <li class="site active">الموقع</li>
+        <li class="zone">نطاق الخدمة</li>
+        <li class="agents-areas">الوكلاء</li>
+    </ul>
+    <div class="container site active">
+        <div class="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3381.779678141406!2d20.031985199999998!3d32.0481545!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1383194fbe8080f3%3A0x63e08ac72eb29b04!2z2LTYsdmD2Kkg2LPYp9iv2Ygg2YTZhNin2KrYtdmE2KfYqiDZiNin2YTYqtmC2YbZitipICIg2LTYqNmD2Kkg2KjYsdmG2YrYqti02YogIiBCcmluaWNoaSBOZXR3b3Jr!5e0!3m2!1sar!2sly!4v1661221485692!5m2!1sar!2sly" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p>زورونا في النيروز مقابل شركة هونداي</p>
+    </div>
+    <div class="container zone">
+        <h2>مناطق توفر خدمات شركة سادو</h2>
+        <div id="zone-map" class="map">
+            
+        </div>
+        <% 
+            let locArr = []
+            const zonesAres = settings.zoneAreas || []
+            zonesAres.forEach((el)=>{
+                locArr.push(el.name)
+            })
+        %> 
+        <p><%= locArr.join(' - ') %> </p>
+    </div>
+    <div class="container agents-areas">
+        <h2>مناطق تواجد الوكلاء</h2>
+        <div id="agent-map" class="map"></div>
+    </div>
+</div>
+
+<script src="./JS/leaflet/leaflet.js" integrity="sha512-BB3hKbKWOc9Ez/TAwyWxNXeoV9c1v6FIeYiBieIWkpLjauysF18NzgR1MBNBXf8/KABdlkX68nAhlwcDFLGPCQ==" crossorigin=""></script>    
+
+
+<style>
+.location .main-marker{
+    margin: 0;
+}
+.location .main-marker .data-popup{
+    text-align: center;
+    margin-bottom: -12px;
+    position: relative;
+}
+.location .main-marker::after{
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+.location .main-marker .leaflet-popup-content-wrapper{
+    background-color: transparent;
+    box-shadow: none;
+}
+.location .main-marker .leaflet-popup-tip{
+    background-color: transparent;
+    box-shadow: none;
+}
+</style>
+
+<!-- area zones script -->
+<script>
+
+let config = {
+    minZoom: 7,
+    maxZomm: 18
+};
+let latlng = [32.048, 20.031]
+let zoom = 10
+
+const map = L.map("zone-map",config).setView(latlng, zoom);
+
+const googleStreets = L.tileLayer('http://{s}.google.com/vt?lyrs=m&x={x}&y={y}&z={z}',{
+    maxZoom: 20,
+    subdomains:['mt0','mt1','mt2','mt3']
+});
+googleStreets.addTo(map)
+
+
+
+
+let mainMarker = new L.marker(latlng)
+mainMarker.addTo(map)
+
+mainMarker.bindPopup(new L.popup({
+        closeButton: false,
+        closeOnClick: false,
+        autoClose: false,
+        className: 'main-marker'
+    }).setContent('<h3>شركة سادو</h3>'))
+
+var LeafIcon = L.Icon.extend({
+    options: {
+        iconSize:     [32, 32],
+        shadowSize:   [50, 64],
+        iconAnchor:   [15, 28],
+        shadowAnchor: [4, 62],
+        popupAnchor:  [0, -30]
+    }
+});
+
+let towerIcon = new LeafIcon({
+    iconUrl: './JS/leaflet/images/signal-tower-2X.png',
+})
+
+//values from data base
+const zones = []
+'<% const zoneAreas = settings.zoneAreas || [] %>'
+'<% zoneAreas.forEach(el =>{ %>'
+    zones.push({
+        name: '<%=el.name %>',
+        id: '<%=el.zoneId %>',
+        lat: Number('<%=el.lat %>'),
+        lng: Number('<%=el.lng %>'),
+        color: '<%=el.color %>',
+        radius: +'<%=el.radius %>',
+    })
+'<% }) %>'
+
+
+const dataMarkers = []
+zones.forEach(el=>{
+    let marker = new L.marker([el.lat,el.lng],{icon: towerIcon})
+    map.addLayer(marker)
+    marker.bindPopup(new L.popup({
+        closeButton: false,
+        closeOnClick: false,
+        autoClose: false,
+        className: 'main-marker'
+    }).setContent(`<h3 id="${el.id}" class="data-popup">${el.name}</h3>`))
+    let circle = new L.circle([el.lat,el.lng],{
+        color: el.color,
+        radius: el.radius,
+        fillOpicity: 20
+    })
+    dataMarkers.push(marker)
+    map.addLayer(circle)
+})
+
+
+
+
+// not appear correctly problem
+let zoneMap = document.querySelector('#location .container.zone')
+
+let waitToZoneAppear = setInterval(()=>{
+    if(zoneMap.classList.contains('active')){
+        map.invalidateSize()
+        mainMarker.openPopup()
+        dataMarkers.forEach(el => el.openPopup())
+        clearInterval(waitToZoneAppear)
+    }
+},2000)
+
+</script>
+
+<!-- agents map static -->
+<script>
+// init map
+const agentMap = L.map("agent-map",config).setView(latlng, zoom);
+
+// add google layer to map
+const googleLayer = L.tileLayer('http://{s}.google.com/vt?lyrs=m&x={x}&y={y}&z={z}',{
+    maxZoom: 20,
+    subdomains:['mt0','mt1','mt2','mt3']
+});
+googleLayer.addTo(agentMap)
+
+//values from data base
+const agentData = []
+'<% const Agents = settings.agents || [] %>'
+'<% Agents.forEach(el =>{ %>'
+    agentData.push({
+        name: '<%=el.name %>',
+        id: '<%=el.agentId %>',
+        lat: Number('<%=el.lat %>'),
+        lng: Number('<%=el.lng %>'),
+    })
+'<% }) %>'
+
+// shop marker icon
+let shopIcon = new LeafIcon({
+    iconUrl: './JS/leaflet/images/shop.png',
+})
+
+// var that contain the marker
+const optationsOnAgentMarker = []
+// add marker to map
+agentData.forEach(el =>{
+    // create an marker
+    let marker = new L.marker([el.lat,el.lng],{icon: shopIcon})
+    marker.bindPopup(new L.popup({
+        closeButton: false,
+        closeOnClick: false,
+        autoClose: false,
+        className: 'main-marker'
+    }).setContent(`<h3 id="${el.id}" class="data-popup">${el.name}</h3>`))
+    agentMap.addLayer(marker)
+    optationsOnAgentMarker.push(marker)
+})
+
+// container vars
+const SettingAgentCont = document.querySelector('.location .agents-areas')
+
+// resize issue
+let waitToAgentAppear = setInterval(()=>{
+    if(SettingAgentCont.classList.contains('active')){
+        agentMap.invalidateSize()
+        optationsOnAgentMarker.forEach(el => el.openPopup())
+        clearInterval(waitToAgentAppear)
+    }
+},2000)
+</script>

@@ -1,0 +1,47 @@
+<div class="landing" id="landing">
+    <div class="active slide slide-1"right="0">
+        <div class="text">
+            <h1> خدمات الانترنت </h1>
+            <p>
+                تسعى شركتنا إلى أن تكون رقم واحد للزبائن الراغبين في الحصول على خدمات إنترنت ذات سرعة عالية
+            </p>
+            <a href="#services"> اعرف المزيد عن خدماتنا </a>
+        </div>
+        <div class="pic">
+            <div class="img">
+                <img src="images/18146.png" alt="ecommerce-3562005_1280">
+            </div>
+        </div>
+    </div>
+    <div class="slide slide-2" right="100">
+        <div class="text">
+            <h1>شـركـة سـادو للإتصلات و التقنية</h1>
+            <p>
+            
+                هي شركة خاصة مختصة في تقديم حلول متكاملة في مجالات الاتصالات السلكية واللاسلكية ووسائل الاعلام والأمن وتكنولوجيا المعلومات
+                يقدم مهندسونا ذوي المهارات العالية باقة من الخدمات تخص تقنية المعلومات و الانترنت عن بعد و خدمة الخطوط المخصصة و تجهيز و اعداد بنية تحتية للشبكات وتدريب و استشارات
+            
+            </p>
+            <a href="#about-us">اعرف عنا المزيد</a>
+        </div>
+        <div class="pic">
+            <div class="img">
+                <img src="images/social-media.png" alt="sol-1">
+            </div>
+        </div>
+    </div>
+    <% slides.forEach((slide,i) => { %>
+        <div class="slide sl-data">
+            <div class="img">
+                <img src="Slides/<%= slide.path %>" alt="<%= slide.name %>">
+            </div>
+        </div>
+    <% }) %> 
+    <div class="points">
+        <i class="active fa-solid fa-circle"></i>
+        <i class="fa-solid fa-circle"></i>
+        <% for(let i = 0; i < slides.length; i++){ %>
+            <i class="fa-solid fa-circle"></i>
+        <% } %> 
+    </div>
+</div>

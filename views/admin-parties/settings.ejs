@@ -1,0 +1,626 @@
+<!-- leafet style -->
+<link rel="stylesheet" href="./JS/leaflet/leaflet.css" integrity="sha512-hoalWLoI8r4UszCkZ5kL8vayOGVae1oxXe/2A4AO6J9+580uKHDO3JdHb7NzwwzK5xr/Fs0W40kiNHxM9vyTtQ==" crossorigin="" />
+
+<div class="section setting" id="setting">
+    <div class="inner-container">
+        <div class="widget pkg-types">
+            <h2>انواع الباقات</h2>
+            <ul class="type-cont">
+                <div class="data-cont">
+                    <% const pkgTypes =  settings.pkgTypes || []%> 
+                    <% for(let type of pkgTypes){ %>
+                    <li class="li-type" id="<%=type.id%>">
+                        <span class="text" value="<%=type.type%>"><%=type.type%></span>
+                        <span class="edit">تعديل</span>
+                        <span class="delete">حذف</span>
+                        <form class="inner-form form-update" id="<%=type.id %>">
+                            <div class="required">
+                                <input type="text" required value="<%= type.type %>">
+                                <span class="err-msg"></span>
+                            </div>
+                            <div class="btns">
+                                <button class="confirm">تعديل</button>
+                                <button class="cancle">إلغاء</button>
+                            </div>
+                        </form>
+                    </li>
+                    <% } %>
+                </div>
+                <li class="add-type" title="اضافة نوع">
+                    <i class="fa-solid fa-plus"></i>
+                </li>
+            </ul>
+            <div class="form form-add">
+                <div class="required">
+                    <input type="text" required placeholder="النوع الجديد">
+                    <span>يجب كتابة النوع الجديد</span>
+                </div>
+                <div class="btns">
+                    <button class="confirm">إضافة</button>
+                    <button class="cancle">إلغاء</button>
+                </div>
+            </div>
+            <div class="form form-delete">
+                <h4>
+                    سيتم حذف جميع الباقات التي تحت هذا النوع
+                </h4>
+                <div class="btns">
+                    <button id="cancle">الغاء</button>
+                    <button id="confirm">تأكيد</button>
+                </div>
+            </div>
+        </div>
+        <div class="widget contact">
+            <h2>التواصل</h2>
+            <ul class="phone-nums-cont cont">
+                <li class="head">
+                    ارقام الهاتف :-
+                </li>
+                <% const phoneNums = settings.phoneNums || [] %> 
+                <% phoneNums.forEach((el,i)=>{ %> 
+                <li>
+                    <form class="phone-numbers" onsubmit="return false">
+                        <input 
+                            name="phoneNums" 
+                            type="number"
+                            data-old="<%=el.number%>"
+                            index = '<%= i %>' 
+                            id="<%= el.id %> "
+                            class="data" 
+                            placeholder="09XXXXXXXX"
+                            value="<%=el.number%>"
+                        >
+                        <div class="btns">
+                            <button class="confirm">تأكيد</button>
+                        </div>
+                    </form>
+                </li>
+                <% }) %>
+                <div class="add" title="إضافة رقم هاتف">
+                    <i class="fa-solid fa-plus"></i>
+                </div>
+                <form onsubmit="return false" class="form add-num">
+                    <input type="number" required placeholder="رقم الهاتف">
+                    <div class="btns">
+                        <button class="confirm">اضافة</button>
+                        <button class="cancle">الغاء</button>
+                    </div>
+                </form>
+            </ul>
+            <ul class="cont">
+                <li class="head">فيس بوك :-</li>
+                <li>
+                    <form class="face-page general" onsubmit="return false">
+                        <input 
+                            name="facePage" 
+                            type="text" 
+                            data-old="<%=settings.facePage%>" 
+                            required 
+                            class="data" 
+                            value="<%=settings.facePage%>"
+                        >
+                        <div class="btns">
+                            <button class="confirm">تأكيد</button>
+                        </div>
+                    </form>
+                </li>
+            </ul>
+            <ul class="cont">
+                <li class="head">وات أب :-</li>
+                <li>
+                    <form class="whats-up general" onsubmit="return false">
+                        <input name="whatsApp" data-old="<%=settings.whatsApp%>" 
+                        required class="data" type="text"
+                        placeholder="2189XXXXXXXX"
+                        value="<%=settings.whatsApp%>">
+                        <div class="btns">
+                            <button class="confirm">تأكيد</button>
+                        </div>
+                    </form>
+                </li>
+            </ul>
+            <ul class="cont">
+                <li class="head">فايبر :-</li>
+                <li>
+                    <form class="viber general" onsubmit="return false">
+                        <input name="viber" data-old="<%=settings.viber%>" 
+                        required class="data" type="text"
+                        placeholder="2189XXXXXXXX"
+                        value="<%=settings.viber%>">
+                        <div class="btns">
+                            <button class="confirm">تأكيد</button>
+                        </div>
+                    </form>
+                </li>
+            </ul>
+            <ul class="cont">
+                <li class="head">الإميل الرسمي :-</li>
+                <li>
+                    <form class="email general" onsubmit="return false">
+                        <input name="email" data-old="<%=settings.email%>" 
+                        required class="data" type="email"
+                        value="<%=settings.email%>">
+                        <div class="btns">
+                            <button class="confirm">تأكيد</button>
+                        </div>
+                    </form>
+                </li>
+            </ul>
+        </div>
+        <div class="widget zone">
+            <h2>مناطق توفر الخدمة</h2>
+            <div class="inner-cont">
+                <div id="map" ></div>
+                <div class="edit">
+                    <div class="btns">
+                        <button class="edit-map active">التعديل علي الخريطة</button>
+                        <button class="confirm-edit">حفظ التعديلات</button>
+                        <button class="cancle-edit">إلغاء</button>
+                    </div>
+                    <div class="map-sets">
+                        <form onsubmit="return false">
+                            <input type="text" placeholder="اسم المنطقة">
+                            <label for="color">لون النطاق</label>
+                            <input type="color" name="colorCircle" id="color" value="#4f87fb">
+                            <label for="range">حجم النطاق</label>
+                            <input type="range" id="range" name="rangeCircle" min="0" max="10000" value="100">
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="widget agent-map">
+            <h2>مناطق تواجد الوكلاء</h2>
+            <div class="inner-cont">
+                <div id="agent-map" ></div>
+                <div class="edit">
+                    <div class="btns">
+                        <button class="edit-map active">التعديل علي الخريطة</button>
+                        <button class="confirm-edit">حفظ التعديلات</button>
+                        <button class="cancle-edit">إلغاء</button>
+                    </div>
+                    <div class="map-sets">
+                        <form onsubmit="return false">
+                            <input type="text" style="display: none;" placeholder="اسم الوكيل">
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="disabled"></div>
+    </div>
+</div>
+
+
+<!-- leaflet api -->
+<script src="./JS/leaflet/leaflet.js" integrity="sha512-BB3hKbKWOc9Ez/TAwyWxNXeoV9c1v6FIeYiBieIWkpLjauysF18NzgR1MBNBXf8/KABdlkX68nAhlwcDFLGPCQ==" crossorigin=""></script>    
+
+<!-- sittings static -->
+<script src="./JS/admin-static/settings-static.js"></script>
+
+
+<!-- area zones script -->
+<script>
+// intiail map
+let config = {
+    minZoom: 7,
+    maxZomm: 18
+};
+let latlng = [32.0483, 20.0319]
+let zoom = 10
+const map = L.map("map",config).setView(latlng, zoom);
+
+
+// add google view
+const googleStreets = L.tileLayer('http://{s}.google.com/vt?lyrs=m&x={x}&y={y}&z={z}',{
+    maxZoom: 20,
+    subdomains:['mt0','mt1','mt2','mt3']
+});
+googleStreets.addTo(map)
+
+// icons extends
+var LeafIcon = L.Icon.extend({
+    options: {
+        iconSize:     [32, 32],
+        shadowSize:   [50, 64],
+        iconAnchor:   [15, 28],
+        shadowAnchor: [4, 62],
+        popupAnchor:  [0, -30]
+    }
+});
+
+// set icons
+let towerIcon = new LeafIcon({
+    iconUrl: './JS/leaflet/images/signal-tower-2X.png',
+})
+
+// popup options 
+let popupOptions = {
+    closeButton: false,
+    closeOnClick: false,
+    autoClose: false,
+    className: 'main-marker'
+}
+
+//conmpny site marker
+let mainMarker = new L.marker(latlng)
+mainMarker.addTo(map)
+mainMarker.bindPopup(new L.popup(popupOptions).setContent('<h3>شركة سادو</h3>'))
+
+//values from data base
+const zones = []
+'<% const zoneAreas  = settings.zoneAreas || []%>'
+'<% zoneAreas.forEach(el =>{ %>'
+    zones.push({
+        name: '<%=el.name %>',
+        id: '<%=el.zoneId %>',
+        lat: Number('<%=el.lat %>'),
+        lng: Number('<%=el.lng %>'),
+        color: '<%=el.color %>',
+        radius: +'<%=el.radius %>',
+    })
+'<% }) %>'
+
+// array that will hold the areas when edit them
+const AREAS = []
+
+// add data to the map
+function addDataMap(el,area){
+    let marker = new L.marker([el.lat,el.lng],{icon: towerIcon})
+    marker.bindPopup(new L.popup().setContent(`<h2 id="${el.id}">${el.name}</h2>`))
+    map.addLayer(marker)
+    let circle = new L.circle([el.lat,el.lng],{
+        color: el.color,
+        radius: el.radius,
+        fillOpicity: 20
+    })
+    map.addLayer(circle)
+    area.push({
+        id: el.id,
+        name: el.name,
+        circle: circle,
+        marker: marker
+    })
+}
+zones.forEach(el =>{
+    addDataMap(el,AREAS)
+})
+
+
+//edit on map
+const ZONEWIDGET = {
+    section: document.querySelector('.setting'),
+    edit: document.querySelector('.widget.zone .btns .edit-map'),
+    confim: document.querySelector('.widget.zone .btns .confirm-edit'),
+    cancle: document.querySelector('.widget.zone .btns .cancle-edit'),
+    editForm: document.querySelector('.widget.zone form'),
+    setInputs: ()=>{
+        // text input
+        let textIn = document.createElement('input')
+        textIn.type = 'text'
+        textIn.placeholder = 'ادخل اسم المنطقة'
+        // color input
+        let colorL = document.createElement('label')
+        colorL.innerText = 'لون النطاق'
+        let colorIn = document.createElement('input')
+        colorIn.type = 'color'
+        //range input
+        let rangeL = document.createElement('label')
+        rangeL.innerText = 'حجم النطاق'
+        let rangeIn = document.createElement('input')
+        rangeIn.type = 'range'
+        rangeIn.min = '0'
+        rangeIn.max = '30000'
+        ZONEWIDGET.editForm.append(textIn,colorL,colorIn,rangeL,rangeIn)
+        return [textIn,colorIn,rangeIn]
+    }
+}
+
+//edit main functon
+function editAreas(el,i){
+    //add marker to map
+    map.addLayer(el.marker)
+    //allow the dargging
+    el.marker.dragging.enable();
+    // add zones to map
+    map.addLayer(el.circle)
+    // setting the new latLng when draged
+    el.marker.on("dragend", ()=>{
+        el.circle.setLatLng(el.marker.getLatLng())
+    })
+    // when show edit form and edit when popup open
+    el.marker.on("popupopen", ()=>{
+        //remove lable and inputs from form to add a new 
+        ZONEWIDGET.editForm.querySelectorAll('input').forEach((input)=>{
+            input.remove()
+        })
+        ZONEWIDGET.editForm.querySelectorAll('label').forEach(label =>{
+            label.remove()
+        })
+        addActive([ZONEWIDGET.editForm])
+        el.marker.getPopup().setContent(`
+            <h2 id="name${el.id}" class = "area-name">${el.name}</h2>
+            <button class="active btn${el.id}">احذف</button>
+        `)
+        // name of marker popup and classes
+        let btnCl = `.btn${el.id}`
+        let hCl = `#name${el.id}`
+        let btn = document.querySelector(btnCl)
+        let nameText = document.querySelector(hCl)
+        // inputs to edit marker
+        let inputs = ZONEWIDGET.setInputs()
+        let textIn = inputs[0]
+        textIn.value = el.name
+        textIn.addEventListener('input',()=>{
+            el.name = textIn.value
+            nameText.innerHTML = el.name
+        })
+        let colorIn = inputs[1]
+        let rangeIn = inputs[2]
+        let rangeValue = document.createElement('label')
+        rangeIn.after(rangeValue)
+        //settings setup
+        colorIn.value = el.circle.options.color
+        rangeIn.value = el.circle.getRadius()
+        rangeValue.innerText = `${inputs[2].value} متر`
+        //set a new value when changed
+        colorIn.addEventListener('input',()=>{
+            el.circle.setStyle({color: colorIn.value})
+        })
+        rangeIn.addEventListener('input',()=>{
+            el.circle.setRadius(rangeIn.value)
+            rangeValue.innerText = `${inputs[2].value} متر`
+        })
+        btn.addEventListener('click',()=>{
+            map.removeLayer(el.circle)
+            map.removeLayer(el.marker)
+            AREAS.splice(i,1)
+        })
+    })
+    // remove th edit form to not getting any thing wrong
+    el.marker.on('popupclose',()=>{
+        removeActive([ZONEWIDGET.editForm])
+    })
+}
+
+// edit the map
+ZONEWIDGET.edit.addEventListener('click', (e)=>{
+    toggleActive([ZONEWIDGET.edit,ZONEWIDGET.cancle,ZONEWIDGET.confim])
+    //when dragend and open popup
+    AREAS.forEach((el,i)=> editAreas(el,i))
+    // create area when click
+    map.on('click',(e)=>{
+        // add new area
+        let currentLatlng = e.latlng
+        let marker = new L.marker(currentLatlng,{
+            draggable: true,
+            icon: towerIcon
+        }).bindPopup(new L.popup().setContent('المنطقة..'))
+        map.addLayer(marker)
+        let circle = new L.circle(currentLatlng,{
+            color: '#4f87fb',
+            radius: 1000,
+            fillOpicity: 20
+        })
+        map.addLayer(circle)
+        // add areas to edit
+        AREAS.push({
+            name: 'اسم المنطقة',
+            marker: marker,
+            circle: circle,
+            id: `Area-${Date.now()}`
+        })
+        // oprations on AREAS
+        AREAS.forEach((el,i)=> {
+            //when dragend and open popup
+            editAreas(el,i)
+            // show popup when click on circle
+            el.circle.on('click',(e)=>{
+                L.DomEvent.stopPropagation(e)
+                el.marker.openPopup()
+            })
+        })
+    })
+    // show popup when click on circle
+    AREAS.forEach(el =>{
+        el.circle.on('click',(e)=>{
+            L.DomEvent.stopPropagation(e)
+            el.marker.openPopup()
+        })
+    })
+})
+
+//cancle
+ZONEWIDGET.cancle.addEventListener('click',()=>{
+    toggleActive([ZONEWIDGET.edit,ZONEWIDGET.cancle,ZONEWIDGET.confim])
+    map.off('click')
+    AREAS.forEach((el,i)=>{
+        map.removeLayer(el.circle)
+        map.removeLayer(el.marker)
+    })
+    AREAS.splice(0)
+    zones.forEach(el=> addDataMap(el,AREAS))
+})
+
+//confirm edits
+ZONEWIDGET.confim.addEventListener('click',()=>{
+    let data = []
+    AREAS.forEach(el =>{
+        data.push({
+            zoneId: el.id,
+            name: el.name,
+            lat: el.marker.getLatLng().lat,
+            lng: el.marker.getLatLng().lng,
+            color: el.circle.options.color,
+            radius: el.circle.getRadius()
+        })
+    })
+    myRequest(data,'/admin/area-zone','POST').then(res =>{
+        window.location.reload()
+    }).catch(err => console.log(err))
+})
+
+</script>
+
+
+
+
+<!-- agent map static -->
+<script>
+// init map
+const agentMap = L.map("agent-map",config).setView(latlng, zoom)
+
+// add google view
+const googleLayer = L.tileLayer('http://{s}.google.com/vt?lyrs=m&x={x}&y={y}&z={z}',{
+    subdomains:['mt0','mt1','mt2','mt3']
+});
+googleLayer.addTo(agentMap)
+
+// shop marker icon
+let shopIcon = new LeafIcon({
+    iconUrl: './JS/leaflet/images/shop.png',
+})
+
+//values from data base
+const agentData = []
+'<% const agents = settings.agents || []%>'
+'<% agents.forEach(el =>{ %>'
+    agentData.push({
+        name: '<%=el.name %>',
+        id: '<%=el.agentId %>',
+        lat: Number('<%=el.lat %>'),
+        lng: Number('<%=el.lng %>'),
+    })
+'<% }) %>'
+
+// agents when edit
+const agentMarkers = []
+
+function addAgentMarkerToMap(el){
+    // create an marker
+    let marker = new L.marker([el.lat,el.lng],{icon: shopIcon})
+    marker.bindPopup(new L.popup().setContent(`<h2>${el.name}</h2>`))
+    agentMap.addLayer(marker)
+    agentMarkers.push({
+        id: el.id,
+        name: el.name,
+        marker: marker
+    })
+}
+
+agentData.forEach(el => addAgentMarkerToMap(el))
+
+
+// var that contain all elements
+const agentMapCont = {
+    editBtn: document.querySelector('.agent-map .inner-cont .btns button.edit-map'),
+    cancle: document.querySelector('.agent-map .inner-cont .btns button.cancle-edit'),
+    confim: document.querySelector('.agent-map .inner-cont .btns button.confirm-edit'),
+    form: document.querySelector('.agent-map .inner-cont form'),
+    iseditClicked: false,
+}
+
+// start edit on the map
+agentMapCont.editBtn.addEventListener('click',()=>{
+    toggleActive([
+        agentMapCont.cancle,
+        agentMapCont.confim,
+        agentMapCont.editBtn
+    ])
+    agentMapCont.iseditClicked = true
+    agentMarkers.forEach((el,i) => editAgentsFun(el,i))
+    agentMarkers.forEach(el=> el.marker.dragging.enable())
+})
+
+// edit map functions
+const editAgentsFun = (el,i) =>{
+    el.marker.on('popupclose',(e)=>{
+        L.DomEvent.stopPropagation(e)
+        removeActive([agentMapCont.form])
+    })
+    el.marker.on('popupopen',(e)=>{
+        L.DomEvent.stopPropagation(e)
+        addActive([agentMapCont.form])
+        // set new input
+        agentMapCont.form.querySelector('input').remove()
+        let input = document.createElement('input')
+        input.classList.add(el.id)
+        input.placeholder = 'الرجاء ادخال اسم الوكيل'
+        agentMapCont.form.appendChild(input)
+        // set popup
+        el.marker.getPopup().setContent(`
+            <h3 id='name${el.id}'>${el.name}</h3>
+            <button class='active' id='btn${el.id}'>حذف<button>
+        `)
+        let markerName = document.getElementById('name'+el.id)
+        let markerBtn = document.getElementById('btn'+el.id)
+        input.value = el.name
+        // change the name of marker
+        input.addEventListener('input',()=>{
+            markerName.innerText = input.value
+            el.name = input.value
+        })
+        // delete marker
+        markerBtn.addEventListener('click',()=>{
+            agentMap.removeLayer(el.marker)
+            agentMarkers.splice(i,1)
+        })
+    })
+}
+
+//when click on map
+agentMap.on('click',(e)=>{
+    // check if the edit clicked
+    if(agentMapCont.iseditClicked){
+        // create an marker
+        let marker = new L.marker(e.latlng,{draggable: true,icon: shopIcon})
+        marker.bindPopup(new L.popup().setContent(`<h2>وكيل</h2>`))
+        agentMap.addLayer(marker)
+        agentMarkers.push({
+            id: `agent${Date.now()}`,
+            name: 'وكيل...',
+            marker: marker
+        })
+        agentMarkers.forEach((el,i)=>editAgentsFun(el,i))
+    }
+})
+
+// cancle edit
+agentMapCont.cancle.addEventListener('click',()=>{
+    toggleActive([
+        agentMapCont.cancle,
+        agentMapCont.confim,
+        agentMapCont.editBtn
+    ])
+    agentMarkers.forEach(el=> agentMap.removeLayer(el.marker))
+    agentMarkers.splice(0)
+    agentData.forEach(el => addAgentMarkerToMap(el))
+    agentMapCont.iseditClicked = false
+})
+
+// confirm edit
+agentMapCont.confim.addEventListener('click',()=>{
+    const data = []
+    agentMarkers.forEach(el=>{
+        data.push({
+            agentId: el.id,
+            name: el.name,
+            lat: el.marker.getLatLng().lat,
+            lng: el.marker.getLatLng().lng,
+        })
+    })
+    myRequest(data,'/admin/edit-agents','POST').then(res =>{
+        window.location.reload()
+    }).catch(err => console.log(err))
+})
+
+// not appear correctly problem
+let waitToZoneAppear = setInterval(()=>{
+    if(ZONEWIDGET.section.classList.contains('active')){
+        map.invalidateSize()
+        mainMarker.openPopup()
+        agentMap.invalidateSize()
+        clearInterval(waitToZoneAppear)
+    }
+},200)
+</script>

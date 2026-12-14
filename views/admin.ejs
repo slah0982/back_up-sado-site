@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="old stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/unifi.css">
+    <link rel="newer stylesheet" href="css/adminStyle.css" type="text/css" media="all" />
+    <link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
+    <title>admin</title>
+</head>
+<body data-power="<%= currentUser.power %>">
+  <header id="admin-header">
+    <div class="proto">
+      <div class="user">
+        <img title="الحساب" src="./images/user.png">
+      </div>
+      <h5 class="name"><%= currentUser.username %> </h5>
+    </div>
+      <ul class="accounts" id="accounts">
+        <li class="tow">
+          <a target="_blank" 
+          href="https://www.facebook.com/<%=settings.facePage%>"><i class="fa-brands fa-facebook"></i>
+        </a>
+        <i class="fa-solid fa-moon dark mode active" title="الوضع الداكن"></i>
+        <img class="mode light" title="الوضع الفاتح" src="./images/sun.png">
+      </li>
+      <a title="الخروج من حسابك" class="logout tow" id="logout">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+        <h5 class="name">تسجيل الخروج </h5>
+      </a>
+      </ul>
+      <nav>
+          <li><a href="/" target="_blank"> الرئسية </a></li>
+          <li><a href="http://my.btt.ly/" target="_blank">المنضومة</a></li>
+      </nav>
+      <div class="logo">
+          <img src="images/sadologosmall.png" alt="sado">
+          <div class="control-pannal">
+            لوحة  التحكم
+          </div>
+      </div>
+  </header>
+  <div class="container">
+    <ul class="nav">
+      <div class="hum-menu-cont">
+        <div class="hum-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+          <div class="hum-overlay"></div>
+        </div>
+      </div>
+      <% if(currentUser.power === 'admin'){ %> 
+      <li title="الاعدادات العامة">
+        <a href="#setting"></a>
+          <span class="text">عام</span>
+          <i class="fa-solid fa-gear"></i>
+      </li>
+      <li title="المستخدين">
+        <a href="#users"></a>
+        <span class="text">المستخدين</span>
+          <i class="fa-solid fa-users"></i>
+      </li>
+      <% } %> 
+      <li title="البقات">
+        <a href="#packges"></a>
+        <span class="text">البقات</span>
+          <i class="fa-solid fa-wifi"></i>
+        
+      </li>
+      <li title="الاعلانات">
+        <a href="#slides"></a>
+        <span class="text">الاعلانات</span>
+          <i class="fa-solid fa-bullhorn"></i>
+      </li>
+      <li title="الإميلات">
+        <a href="#emails"></a>
+        <span class="text">الإميلات</span>
+          <i class="fa-solid fa-envelope"></i>
+      </li>
+    </ul>
+    <!-- users section  -->
+    <% if(currentUser.power === 'admin'){ %>
+    <%- include("./admin-parties/settings.ejs") %> 
+    <%- include("./admin-parties/users.ejs") %> 
+    <% } %> 
+    <%- include("./admin-parties/adPackges.ejs") %> 
+    <%- include("./admin-parties/slides.ejs") %> 
+    <%- include("./admin-parties/emails") %> 
+  </div>
+  <script src="JS/admin-static.js"></script>
+</body>

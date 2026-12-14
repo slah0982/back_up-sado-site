@@ -1,0 +1,82 @@
+<!-- users section  -->
+<div class="section users" id="users">
+    <div class="bar">
+        <form onsubmit="return false">
+            <input type="text" name="search" placeholder="ابحث">
+        </form>
+    </div>
+    <ul class="headers">
+        <li>اسم المستخدم</li>
+        <li>كلمة المرور</li>
+        <li>الصلحيات</li>
+    </ul>
+    <div class="data-container">
+        <ul class="data" id="<%=users[0].id%>">
+            <li class="username" id="<%=users[0].username%>"><%=users[0].username%></li>
+            <li class="password" id="<%=users[0].password%>"><%=users[0].password%></li>
+            <li class="power" data-id="<%=users[0].power%>"><%=users[0].power%></li>
+            <span class="edit" id="edit">تعديل</span>
+        </ul>
+        <% users.forEach(user=> { %>
+            <% if(user !== users[0]){ %>
+                <ul class="data" id="<%=user.id%>">
+                    <li class="username" id="<%=user.username%>"><%=user.username%></li>
+                    <li class="password" id="<%=user.password%>"><%=user.password%></li>
+                    <li class="power" data-id="<%=user.power%>"><%=user.power%></li>
+                    <span class="edit" id="edit">تعديل</span>
+                    <span class="delete" id="delete">حذف</span>
+                </ul>
+            <% } %>
+        <% })%>
+    </div>
+    <ul class="add" id="add" title="إضافة مستخدم جديد">
+        <i class="fa-solid fa-plus"></i>
+    </ul>
+    <!-- add user -->
+    <div class="form form-add">
+        <label>اسم المستخدم</label>
+        <input required type="text" name="username">
+        <label>كلمة المرور</label>
+        <input required type="text" name="password">
+        <label>الصلحيات</label>
+        <select name="power">
+            <option value="admin">admin</option>
+            <option value="user" selected>user</option>
+        </select>
+        <div class="btns">
+            <button type="submit" id="cancle-btn">الغاء</button>
+            <button type="submit" id="Add-btn">إضافة</button>
+        </div>
+    </div>
+    <!-- edit user -->
+    <div class="form form-edit">
+        <label>اسم المستخدم</label>
+        <input required type="text" name="username">
+        <label>كلمة المرور</label>
+        <input required type="text" name="password">
+        <label>الصلحيات</label>
+        <select name="power">
+            <option value="admin">admin</option>
+            <option value="user" selected>user</option>
+        </select>
+        <div class="btns">
+            <button type="submit" class="cancle-btn">الغاء</button>
+            <button type="submit" class="confirm-edit-btn">تعديل</button>
+        </div>
+    </div>
+    <!-- delete user -->
+    <div class="form form-delete">
+        <h4>
+            هل تريد حذف هذا المستخدم
+        </h4>
+        <div class="btns">
+            <button type="submit" id="cancle-btn">الغاء</button>
+            <button type="submit" id="delete-btn">حذف</button>
+        </div>
+    </div>
+    <div class="err-msg"></div>
+    <div class="disabled"></div>
+</div>
+
+
+<script src="Js/users-static.js"></script>

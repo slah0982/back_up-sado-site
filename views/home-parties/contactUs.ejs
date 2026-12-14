@@ -1,0 +1,71 @@
+
+<div class="contact-us" id="contact-us">
+    <h1 class="main-heading">
+        تواصل معنا
+    </h1>
+    <div class="container">
+        <form action="/emails" method="post" onsubmit="return false" class="form">
+            <h2>ارسل لنا إيميل</h2>
+            <div class="name">
+                <div class="required">
+                    <input class="input" required type="text" name="firstName" placeholder="ادخل الاسم الاول">
+                </div>
+                <div class="required">
+                    <input class="input" required type="text" name="secondName" placeholder="ادخل الاسم الثاني">
+                </div>
+            </div>
+            <div class="required">
+                <input class="input" required type="email/number" name="email" placeholder="ادخل الإيميل او رقم الهاتق">
+            </div>
+            <div class="help-type required">
+                <div class="div">
+                    <input required name="type" type="radio" id="newSub" value="مشترك جديد">
+                    <label for="newSub">اريد الاشتراك في خدماتكم</label>
+                </div>
+                <div class="div">
+                    <input required name="type" type="radio" id="repier" value="صيانة">
+                    <label for="repier">لدي مشكلة في الانترنت</label>
+                </div>
+            </div>
+                <textarea maxlength="1000" class="input" name="addInfo" aria-errormessage="test" id="addInfo" cols="10" rows="20" placeholder="إذاكان بإمكانك إضافة معلومات"></textarea>
+            <button class="confirm" type="submit">إرسال</button>
+        </form>
+        <div class="social-media">
+            <h2>تواصل معنا عبر مواقع التواصل</h2>
+            <div class="icons">
+                <li>
+                    <a href="https://wa.me/<%=settings.whatsApp %>"
+                        target="_blank"
+                        title="whatsapp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <p><%=settings.whatsApp %></p>
+                    </a>
+                </li>
+                <li>
+                    <a href="viber://chat/?number=%2B<%= settings.viber%>" title="viber">
+                        <i class="fab fa-viber"></i>
+                        <p><%= settings.viber%></p>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.facebook.com/<%= settings.facePage %>"
+                    target="_blank"
+                    title="شركة سادو للا تصالات والتقنية">
+                        <i class="fa-brands fa-facebook"></i>
+                        <p><%= settings.facePage %></p>
+                    </a>
+                </li>
+                <li>
+                    <a href = "mailto: <%= settings.email %>"
+                    title="info@btt.ly">
+                        <i class="fa-solid fa-envelope"></i>
+                        <p><%= settings.email %></p>
+                    </a>
+                </li>
+            </div>
+        </div>
+    </div>
+    <div class="end-message"></div>
+    <div class="disable"></div>
+</div>
+
