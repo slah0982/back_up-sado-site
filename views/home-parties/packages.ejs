@@ -13,156 +13,229 @@ pkgstypes.forEach(type => {
 //active type
 let actvType = avalibleType[0]
 avalibleType.splice(0,1)
-
 %> 
 
-<div class="packages" id="packages">
-    <h1 class="main-heading">باقات المنزلي </h1>
-    <% //if there is packages %> 
-    <ul class="pkg-header">
-        <li class="active"><%= actvType %></li>
-        <% for(let type of avalibleType){ %> 
-        <li> <%= type %> </li>
-        <% } %> 
-    </ul>
-    <div class="active container" type="<%= actvType %>">
-        <% for (let pkg of pkgs){ %> 
-            <% if(pkg.type === actvType){ %> 
-                <div class="card data" id="<%=pkg.id %>">
-                    <% if(pkg.name){ %> 
-                        <h1 class="name prop">
-                            <span class="value"><%=pkg.name %> </span>
-                        </h1>
-                    <% } %>
-                    <% if(pkg.speed){ %> 
-                        <li class="speed prop">
-                            <div class="img">
-                                <img src="images/download.png" alt="download">
-                            </div>
-                            <div class="text">
-                                <h4 class="value"><%=pkg.speed %> </h4>
-                                <p>السرعة</p>
-                            </div>
-                        </li>
-                    <% } %> 
-                    <% if(pkg.capacity){ %> 
-                        <li class="capacity prop">
-                            <div class="img">
-                                <i class="fa-solid fa-wifi"></i>
-                            </div>
-                            <div class="text">
-                                <h4 class="value"><%=pkg.capacity %> </h4>
-                                <p>الحصة</p>
-                        </li>
-                    <% } %> 
-                    <% if(pkg.bonasGiga){ %> 
-                        <li class="bonasGiga prop">
-                            <div class="img">
-                                <img src="images/add.png" alt="add">
-                            </div>
-                            <div class="text">
-                                <h4 class="value"><%=pkg.bonasGiga %> </h4>
-                                <p>سعر القيقا الاضافية</p>
-                        </li>
-                    <% } %> 
-                    <% if(pkg.lifeTime){ %> 
-                        <li class="lifeTime prop">
-                            <div class="img">
-                                <img src="images/back-in-time.png" alt="back-in-time">
-                            </div>
-                            <div class="text">
-                                <h4 class="value"><%=pkg.lifeTime %> </h4>
-                                <p>الصلاحية</p>
-                        </li>
-                    <% } %> 
-                    <% if(pkg.freeTime){ %> 
-                        <li class="freeTime prop">
-                            <div class="img">
-                                <img src="images/time-left.png" alt="time-left">
-                            </div>
-                            <div class="text">
-                                <h4 class="value"><%=pkg.freeTime %> </h4>
-                                <p>الساعات المجانية</p>
-                        </li>
-                    <% } %> 
-                    <% if(pkg.price){ %> 
-                        <h3 class="price prop">
-                            <span class="value"><%=pkg.price %> </span>
-                        </h3>
-                    <% } %> 
-                </div>
+<!-- Packages Section -->
+<section class="section" id="packages">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="section-header">
+            <span class="section-label">خطط الأسعار</span>
+            <h2 class="section-title">باقات الإنترنت المنزلي</h2>
+            <p class="section-subtitle">
+                اختر الباقة المناسبة لك من بين مجموعة متنوعة من الباقات بأسعار تنافسية
+            </p>
+        </div>
+
+        <!-- Package Tabs -->
+        <% if(avalibleType.length > 0 || actvType){ %> 
+        <div class="package-tabs">
+            <% if(actvType){ %>
+                <button class="package-tab active" data-type="<%= actvType %>">
+                    <%= actvType %>
+                </button>
+            <% } %>
+            <% for(let type of avalibleType){ %> 
+                <button class="package-tab" data-type="<%= type %>">
+                    <%= type %>
+                </button>
             <% } %> 
-        <% } %> 
-    </div>
-    <% avalibleType.forEach(type=>{%>
-        <div class="container" type="<%= type %>">
+        </div>
+        <% } %>
+
+        <!-- Active Packages Grid -->
+        <% if(actvType){ %>
+        <div class="packages-grid active" data-type="<%= actvType %>">
             <% for (let pkg of pkgs){ %> 
-                <% if(pkg.type === type){ %> 
-                    <div class="card data" id="<%=pkg._id %>">
+                <% if(pkg.type === actvType){ %> 
+                    <div class="package-card" data-id="<%=pkg.id %>">
                         <% if(pkg.name){ %> 
-                            <h1 class="name prop">
-                                <span class="value"><%=pkg.name %> </span>
-                            </h1>
+                            <h3 class="package-name"><%=pkg.name %></h3>
                         <% } %>
-                        <% if(pkg.speed){ %> 
-                            <li class="speed prop">
-                                <div class="img">
-                                    <img src="images/download.png" alt="download">
+
+                        <div class="package-features">
+                            <% if(pkg.speed){ %> 
+                                <div class="package-feature">
+                                    <div class="feature-icon">
+                                        <img src="images/download.png" alt="السرعة">
+                                    </div>
+                                    <div class="feature-text">
+                                        <h4><%=pkg.speed %></h4>
+                                        <p>السرعة</p>
+                                    </div>
                                 </div>
-                                <div class="text">
-                                    <h4 class="value"><%=pkg.speed %> </h4>
-                                    <p>السرعة</p>
+                            <% } %> 
+
+                            <% if(pkg.capacity){ %> 
+                                <div class="package-feature">
+                                    <div class="feature-icon">
+                                        <i class="fa-solid fa-wifi"></i>
+                                    </div>
+                                    <div class="feature-text">
+                                        <h4><%=pkg.capacity %></h4>
+                                        <p>الحصة</p>
+                                    </div>
                                 </div>
-                            </li>
-                        <% } %> 
-                        <% if(pkg.capacity){ %> 
-                            <li class="capacity prop">
-                                <div class="img">
-                                    <i class="fa-solid fa-wifi"></i>
+                            <% } %> 
+
+                            <% if(pkg.bonasGiga){ %> 
+                                <div class="package-feature">
+                                    <div class="feature-icon">
+                                        <img src="images/add.png" alt="إضافة">
+                                    </div>
+                                    <div class="feature-text">
+                                        <h4><%=pkg.bonasGiga %></h4>
+                                        <p>سعر الجيجا الإضافية</p>
+                                    </div>
                                 </div>
-                                <div class="text">
-                                    <h4 class="value"><%=pkg.capacity %> </h4>
-                                    <p>الحصة</p>
-                            </li>
-                        <% } %> 
-                        <% if(pkg.bonasGiga){ %> 
-                            <li class="bonasGiga prop">
-                                <div class="img">
-                                    <img src="images/add.png" alt="add">
+                            <% } %> 
+
+                            <% if(pkg.lifeTime){ %> 
+                                <div class="package-feature">
+                                    <div class="feature-icon">
+                                        <img src="images/back-in-time.png" alt="الصلاحية">
+                                    </div>
+                                    <div class="feature-text">
+                                        <h4><%=pkg.lifeTime %></h4>
+                                        <p>الصلاحية</p>
+                                    </div>
                                 </div>
-                                <div class="text">
-                                    <h4 class="value"><%=pkg.bonasGiga %> </h4>
-                                    <p>سعر القيقا الاضافية</p>
-                            </li>
-                        <% } %> 
-                        <% if(pkg.lifeTime){ %> 
-                            <li class="lifeTime prop">
-                                <div class="img">
-                                    <img src="images/back-in-time.png" alt="back-in-time">
+                            <% } %> 
+
+                            <% if(pkg.freeTime){ %> 
+                                <div class="package-feature">
+                                    <div class="feature-icon">
+                                        <img src="images/time-left.png" alt="الساعات المجانية">
+                                    </div>
+                                    <div class="feature-text">
+                                        <h4><%=pkg.freeTime %></h4>
+                                        <p>الساعات المجانية</p>
+                                    </div>
                                 </div>
-                                <div class="text">
-                                    <h4 class="value"><%=pkg.lifeTime %> </h4>
-                                    <p>الصلاحية</p>
-                            </li>
-                        <% } %> 
-                        <% if(pkg.freeTime){ %> 
-                            <li class="freeTime prop">
-                                <div class="img">
-                                    <img src="images/time-left.png" alt="time-left">
-                                </div>
-                                <div class="text">
-                                    <h4 class="value"><%=pkg.freeTime %> </h4>
-                                    <p>الساعات المجانية</p>
-                            </li>
-                        <% } %> 
+                            <% } %> 
+                        </div>
+
                         <% if(pkg.price){ %> 
-                            <h3 class="price prop">
-                                <span class="value"><%=pkg.price %> </span>
-                            </h3>
+                            <div class="package-price">
+                                <%=pkg.price %>
+                            </div>
                         <% } %> 
                     </div>
                 <% } %> 
             <% } %> 
         </div>
-    <% }) %>
-</div>
+        <% } %>
+
+        <!-- Other Package Types -->
+        <% avalibleType.forEach(type=>{ %>
+            <div class="packages-grid" data-type="<%= type %>" style="display: none;">
+                <% for (let pkg of pkgs){ %> 
+                    <% if(pkg.type === type){ %> 
+                        <div class="package-card" data-id="<%=pkg._id %>">
+                            <% if(pkg.name){ %> 
+                                <h3 class="package-name"><%=pkg.name %></h3>
+                            <% } %>
+
+                            <div class="package-features">
+                                <% if(pkg.speed){ %> 
+                                    <div class="package-feature">
+                                        <div class="feature-icon">
+                                            <img src="images/download.png" alt="السرعة">
+                                        </div>
+                                        <div class="feature-text">
+                                            <h4><%=pkg.speed %></h4>
+                                            <p>السرعة</p>
+                                        </div>
+                                    </div>
+                                <% } %> 
+
+                                <% if(pkg.capacity){ %> 
+                                    <div class="package-feature">
+                                        <div class="feature-icon">
+                                            <i class="fa-solid fa-wifi"></i>
+                                        </div>
+                                        <div class="feature-text">
+                                            <h4><%=pkg.capacity %></h4>
+                                            <p>الحصة</p>
+                                        </div>
+                                    </div>
+                                <% } %> 
+
+                                <% if(pkg.bonasGiga){ %> 
+                                    <div class="package-feature">
+                                        <div class="feature-icon">
+                                            <img src="images/add.png" alt="إضافة">
+                                        </div>
+                                        <div class="feature-text">
+                                            <h4><%=pkg.bonasGiga %></h4>
+                                            <p>سعر الجيجا الإضافية</p>
+                                        </div>
+                                    </div>
+                                <% } %> 
+
+                                <% if(pkg.lifeTime){ %> 
+                                    <div class="package-feature">
+                                        <div class="feature-icon">
+                                            <img src="images/back-in-time.png" alt="الصلاحية">
+                                        </div>
+                                        <div class="feature-text">
+                                            <h4><%=pkg.lifeTime %></h4>
+                                            <p>الصلاحية</p>
+                                        </div>
+                                    </div>
+                                <% } %> 
+
+                                <% if(pkg.freeTime){ %> 
+                                    <div class="package-feature">
+                                        <div class="feature-icon">
+                                            <img src="images/time-left.png" alt="الساعات المجانية">
+                                        </div>
+                                        <div class="feature-text">
+                                            <h4><%=pkg.freeTime %></h4>
+                                            <p>الساعات المجانية</p>
+                                        </div>
+                                    </div>
+                                <% } %> 
+                            </div>
+
+                            <% if(pkg.price){ %> 
+                                <div class="package-price">
+                                    <%=pkg.price %>
+                                </div>
+                            <% } %> 
+                        </div>
+                    <% } %> 
+                <% } %> 
+            </div>
+        <% }) %>
+    </div>
+</section>
+
+<script>
+    // Package Tabs Functionality
+    (function() {
+        const tabs = document.querySelectorAll('.package-tab');
+        const grids = document.querySelectorAll('.packages-grid');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const type = tab.getAttribute('data-type');
+
+                // Remove active class from all tabs and grids
+                tabs.forEach(t => t.classList.remove('active'));
+                grids.forEach(g => {
+                    g.style.display = 'none';
+                    g.classList.remove('active');
+                });
+
+                // Add active class to clicked tab and corresponding grid
+                tab.classList.add('active');
+                const targetGrid = document.querySelector(`.packages-grid[data-type="${type}"]`);
+                if (targetGrid) {
+                    targetGrid.style.display = 'grid';
+                    targetGrid.classList.add('active');
+                }
+            });
+        });
+    })();
+</script>

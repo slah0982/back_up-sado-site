@@ -1,98 +1,250 @@
-<div class="services" id="services">
-    <h1 class="main-heading">الخدمات</h1>
+<!-- Services Section -->
+<section class="section section-alt" id="services">
     <div class="container">
-        <div class="card home-serv" type="اشتراك منزلي">
-            <div class="img">
-                <img src="/images/services-home.png" alt="servicesHome">
-            </div>
-            <div class="text">
-                <h2>اشتراك منزلي</h2>
-                <p>
-                    سعر الاشتراك مع التركيب مع شهر مجاني
-                </p>
-            </div>
-            <button>طلب الخدمة</button>
+        <!-- Section Header -->
+        <div class="section-header">
+            <span class="section-label">ما نقدمه</span>
+            <h2 class="section-title">خدماتنا المتميزة</h2>
+            <p class="section-subtitle">
+                نقدم مجموعة شاملة من الخدمات التقنية والاتصالات لتلبية جميع احتياجاتكم
+            </p>
         </div>
-        <div class="card compeny-serv" type="اشتراك شركات">
-            <div class="img">
-                <img src="/images/services-building.png" alt="servicesHome">
-            </div>
-            <div class="text">
-                <h2>اشتراك شركات</h2>
+
+        <!-- Services Grid -->
+        <div class="services-grid">
+            <!-- Service 1: اشتراك منزلي -->
+            <div class="service-card" data-service="اشتراك منزلي">
+                <div class="service-icon">
+                    <img src="/images/services-home.png" alt="اشتراك منزلي">
+                </div>
+                <h3>اشتراك منزلي</h3>
                 <p>
-                    خطوط مخصصة
+                    باقات إنترنت منزلي بسرعات عالية مع التركيب المجاني وشهر مجاني.
+                    استمتع بتجربة إنترنت سلسة وموثوقة في منزلك.
                 </p>
+                <button class="service-btn" onclick="openServiceModal(this)">
+                    <span>اطلب الخدمة</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
             </div>
-            <button>طلب الخدمة</button>
-        </div>
-        <div class="card coffee-serv" type="اشتراك مقاهي">
-            <div class="img">
-                <img src="/images/services-coffee-shop.png" alt="serviceCoffeeShop">
-            </div>
-            <div class="text">
-                <h2>اشتراك مقاهي</h2>
+
+            <!-- Service 2: اشتراك شركات -->
+            <div class="service-card" data-service="اشتراك شركات">
+                <div class="service-icon">
+                    <img src="/images/services-building.png" alt="اشتراك شركات">
+                </div>
+                <h3>اشتراك شركات</h3>
                 <p>
-                    سعر الاشتراك شامل التركيب و المعدات
+                    حلول إنترنت احترافية للشركات مع خطوط مخصصة وسرعات عالية.
+                    خدمة دعم فني متواصل على مدار الساعة.
                 </p>
+                <button class="service-btn" onclick="openServiceModal(this)">
+                    <span>اطلب الخدمة</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
             </div>
-            <button>طلب الخدمة</button>
-        </div>
-        <div class="card camera-serv" type="انضمة مراقبة">
-            <div class="img">
-                <img src="/images/services-camera.png" alt="servicesHome">
-            </div>
-            <div class="text">
-                <h2>انضمة مراقبة</h2>
+
+            <!-- Service 3: اشتراك مقاهي -->
+            <div class="service-card" data-service="اشتراك مقاهي">
+                <div class="service-icon">
+                    <img src="/images/services-coffee-shop.png" alt="اشتراك مقاهي">
+                </div>
+                <h3>اشتراك مقاهي</h3>
                 <p>
-                    تركيب انضمة مراقبة
+                    باقات مخصصة للمقاهي والمطاعم شاملة التركيب والمعدات.
+                    سرعات عالية تدعم عدد كبير من المستخدمين.
                 </p>
+                <button class="service-btn" onclick="openServiceModal(this)">
+                    <span>اطلب الخدمة</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
             </div>
-            <button>طلب الخدمة</button>
-        </div>
-        <div class="card solar-serve" type="طاقة شمسية">
-            <div class="img">
-                <img src="/images/services-solar-panel.png" alt="servicesHome">
-            </div>
-            <div class="text">
-                <h2>طاقة شمسية</h2>
+
+            <!-- Service 4: أنظمة مراقبة -->
+            <div class="service-card" data-service="انظمة مراقبة">
+                <div class="service-icon">
+                    <img src="/images/services-camera.png" alt="أنظمة مراقبة">
+                </div>
+                <h3>أنظمة مراقبة</h3>
                 <p>
-                    تركيب انضمة طاقة شمسية
+                    تركيب كاميرات مراقبة عالية الدقة بأحدث التقنيات.
+                    حماية ممتلكاتك على مدار الساعة بأفضل الأسعار.
                 </p>
+                <button class="service-btn" onclick="openServiceModal(this)">
+                    <span>اطلب الخدمة</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
             </div>
-            <button>طلب الخدمة</button>
-        </div>
-        <div class="card engine-serv" type="تركيب مولدات كهرباء">
-            <div class="img">
-                <img src="/images/services-engine.png" alt="servicesHome">
-            </div>
-            <div class="text">
-                <h2>تركيب مولدات كهرباء</h2>
+
+            <!-- Service 5: طاقة شمسية -->
+            <div class="service-card" data-service="طاقة شمسية">
+                <div class="service-icon">
+                    <img src="/images/services-solar-panel.png" alt="طاقة شمسية">
+                </div>
+                <h3>طاقة شمسية</h3>
                 <p>
-                    تركيب مولدات كهربائة ذات قدرات عالية
+                    تركيب أنظمة طاقة شمسية متطورة وصديقة للبيئة.
+                    وفر في فواتير الكهرباء واستثمر في المستقبل.
                 </p>
+                <button class="service-btn" onclick="openServiceModal(this)">
+                    <span>اطلب الخدمة</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
             </div>
-            <button>طلب الخدمة</button>
+
+            <!-- Service 6: مولدات كهرباء -->
+            <div class="service-card" data-service="تركيب مولدات كهرباء">
+                <div class="service-icon">
+                    <img src="/images/services-engine.png" alt="مولدات كهرباء">
+                </div>
+                <h3>مولدات كهرباء</h3>
+                <p>
+                    تركيب مولدات كهربائية ذات قدرات عالية وكفاءة ممتازة.
+                    حلول طاقة موثوقة لمنزلك أو عملك.
+                </p>
+                <button class="service-btn" onclick="openServiceModal(this)">
+                    <span>اطلب الخدمة</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
         </div>
     </div>
-    <form action="" method="post" class="form">
-        <h2>طلب الخدمة</h2>
-        <div class="name">
-            <div class="required">
-                <input class="input" type="text" required name="firstName" placeholder="ادخل الاسم الاول">
-                <span>ارجو ملء هذا الحقل</span>
-            </div>
-            <div class="required">
-                <input class="input" type="text" required name="secondName" placeholder="ادخل الاسم الثاني">
-                <span>ارجو ملء هذا الحقل</span>
-            </div>
+</section>
+
+<!-- Service Request Modal -->
+<div class="modal-overlay" id="serviceModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 class="modal-title">طلب الخدمة</h2>
+            <button class="modal-close" onclick="closeServiceModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
         </div>
-        <div class="required">
-            <input class="input" required name="email" placeholder="ادخل الإيميل او رقم الهاتق">
-            <span>ارجو ملء هذا الحقل</span>
-        </div>
-        <textarea maxlength="1000" class="input" name="addInfo" id="addInfo" cols="10" rows="20" placeholder="إذاكان بإمكانك إضافة معلومات"></textarea>
-        <button type="submit">إرسال</button>
-    </form>
-    <div class="end-message"></div>
-    <div class="disable"></div>
+        <form class="contact-form" onsubmit="return handleServiceRequest(event)" method="post">
+            <input type="hidden" name="serviceType" id="serviceType">
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">الاسم الأول</label>
+                    <input type="text" 
+                           name="firstName" 
+                           class="form-input" 
+                           placeholder="أدخل اسمك الأول" 
+                           required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">الاسم الثاني</label>
+                    <input type="text" 
+                           name="secondName" 
+                           class="form-input" 
+                           placeholder="أدخل اسمك الثاني" 
+                           required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">البريد الإلكتروني أو رقم الهاتف</label>
+                <input type="text" 
+                       name="email" 
+                       class="form-input" 
+                       placeholder="أدخل بريدك الإلكتروني أو رقم هاتفك" 
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">معلومات إضافية (اختياري)</label>
+                <textarea name="addInfo" 
+                          class="form-textarea" 
+                          placeholder="أضف أي معلومات إضافية تساعدنا في خدمتك بشكل أفضل"
+                          maxlength="1000"></textarea>
+            </div>
+
+            <button type="submit" class="form-submit">
+                <span>إرسال الطلب</span>
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </form>
+    </div>
 </div>
+
+<!-- Success Message -->
+<div class="modal-overlay" id="successModal">
+    <div class="modal">
+        <div style="text-align: center; padding: 2rem;">
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                        border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+                        margin: 0 auto 1.5rem;">
+                <i class="fa-solid fa-check" style="color: white; font-size: 2.5rem;"></i>
+            </div>
+            <h2 style="font-size: 1.75rem; margin-bottom: 1rem;">تم إرسال طلبك بنجاح!</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                شكراً لتواصلك معنا. سنقوم بالرد عليك في أقرب وقت ممكن.
+            </p>
+            <button class="btn btn-primary" onclick="closeSuccessModal()">
+                <span>حسناً</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openServiceModal(button) {
+        const serviceCard = button.closest('.service-card');
+        const serviceType = serviceCard.getAttribute('data-service');
+        document.getElementById('serviceType').value = serviceType;
+        document.getElementById('serviceModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeServiceModal() {
+        document.getElementById('serviceModal').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    function closeSuccessModal() {
+        document.getElementById('successModal').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    async function handleServiceRequest(event) {
+        event.preventDefault();
+        const form = event.target;
+        const formData = new FormData(form);
+
+        try {
+            const response = await fetch('/api/service-request', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(Object.fromEntries(formData))
+            });
+
+            if (response.ok) {
+                closeServiceModal();
+                document.getElementById('successModal').classList.add('active');
+                form.reset();
+            } else {
+                alert('حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى.');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى.');
+        }
+
+        return false;
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('serviceModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeServiceModal();
+        }
+    });
+
+    document.getElementById('successModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeSuccessModal();
+        }
+    });
+</script>

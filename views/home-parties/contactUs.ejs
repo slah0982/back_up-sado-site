@@ -1,71 +1,201 @@
-
-<div class="contact-us" id="contact-us">
-    <h1 class="main-heading">
-        تواصل معنا
-    </h1>
+<!-- Contact Us Section -->
+<section class="section section-alt" id="contact-us">
     <div class="container">
-        <form action="/emails" method="post" onsubmit="return false" class="form">
-            <h2>ارسل لنا إيميل</h2>
-            <div class="name">
-                <div class="required">
-                    <input class="input" required type="text" name="firstName" placeholder="ادخل الاسم الاول">
-                </div>
-                <div class="required">
-                    <input class="input" required type="text" name="secondName" placeholder="ادخل الاسم الثاني">
-                </div>
-            </div>
-            <div class="required">
-                <input class="input" required type="email/number" name="email" placeholder="ادخل الإيميل او رقم الهاتق">
-            </div>
-            <div class="help-type required">
-                <div class="div">
-                    <input required name="type" type="radio" id="newSub" value="مشترك جديد">
-                    <label for="newSub">اريد الاشتراك في خدماتكم</label>
-                </div>
-                <div class="div">
-                    <input required name="type" type="radio" id="repier" value="صيانة">
-                    <label for="repier">لدي مشكلة في الانترنت</label>
-                </div>
-            </div>
-                <textarea maxlength="1000" class="input" name="addInfo" aria-errormessage="test" id="addInfo" cols="10" rows="20" placeholder="إذاكان بإمكانك إضافة معلومات"></textarea>
-            <button class="confirm" type="submit">إرسال</button>
-        </form>
-        <div class="social-media">
-            <h2>تواصل معنا عبر مواقع التواصل</h2>
-            <div class="icons">
-                <li>
-                    <a href="https://wa.me/<%=settings.whatsApp %>"
-                        target="_blank"
-                        title="whatsapp">
-                            <i class="fa-brands fa-whatsapp"></i>
-                            <p><%=settings.whatsApp %></p>
+        <!-- Section Header -->
+        <div class="section-header">
+            <span class="section-label">تواصل معنا</span>
+            <h2 class="section-title">نحن هنا لخدمتك</h2>
+            <p class="section-subtitle">
+                تواصل معنا عبر أي من الوسائل التالية وسنكون سعداء بخدمتك
+            </p>
+        </div>
+
+        <!-- Contact Container -->
+        <div class="contact-container">
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <h2>وسائل التواصل</h2>
+                <p style="opacity: 0.9; margin-bottom: 2rem;">
+                    تواصل معنا عبر مواقع التواصل الاجتماعي أو عبر الهاتف والبريد الإلكتروني
+                </p>
+
+                <div class="contact-methods">
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/<%=settings.whatsApp %>" 
+                       target="_blank" 
+                       class="contact-method">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <div class="contact-method-text">
+                            <p>واتساب</p>
+                            <span><%=settings.whatsApp %></span>
+                        </div>
                     </a>
-                </li>
-                <li>
-                    <a href="viber://chat/?number=%2B<%= settings.viber%>" title="viber">
+
+                    <!-- Viber -->
+                    <a href="viber://chat/?number=%2B<%= settings.viber%>" 
+                       class="contact-method">
                         <i class="fab fa-viber"></i>
-                        <p><%= settings.viber%></p>
+                        <div class="contact-method-text">
+                            <p>فايبر</p>
+                            <span><%= settings.viber%></span>
+                        </div>
                     </a>
-                </li>
-                <li>
+
+                    <!-- Facebook -->
                     <a href="https://www.facebook.com/<%= settings.facePage %>"
-                    target="_blank"
-                    title="شركة سادو للا تصالات والتقنية">
+                       target="_blank" 
+                       class="contact-method">
                         <i class="fa-brands fa-facebook"></i>
-                        <p><%= settings.facePage %></p>
+                        <div class="contact-method-text">
+                            <p>فيسبوك</p>
+                            <span><%= settings.facePage %></span>
+                        </div>
                     </a>
-                </li>
-                <li>
-                    <a href = "mailto: <%= settings.email %>"
-                    title="info@btt.ly">
+
+                    <!-- Email -->
+                    <a href="mailto:<%= settings.email %>" 
+                       class="contact-method">
                         <i class="fa-solid fa-envelope"></i>
-                        <p><%= settings.email %></p>
+                        <div class="contact-method-text">
+                            <p>البريد الإلكتروني</p>
+                            <span><%= settings.email %></span>
+                        </div>
                     </a>
-                </li>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form-wrapper">
+                <h2 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--text-primary);">
+                    أرسل لنا رسالة
+                </h2>
+                
+                <form class="contact-form" onsubmit="return handleContactSubmit(event)" method="post" action="/emails">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">الاسم الأول</label>
+                            <input type="text" 
+                                   name="firstName" 
+                                   class="form-input" 
+                                   placeholder="أدخل اسمك الأول" 
+                                   required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">الاسم الثاني</label>
+                            <input type="text" 
+                                   name="secondName" 
+                                   class="form-input" 
+                                   placeholder="أدخل اسمك الثاني" 
+                                   required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">البريد الإلكتروني أو رقم الهاتف</label>
+                        <input type="text" 
+                               name="email" 
+                               class="form-input" 
+                               placeholder="أدخل بريدك الإلكتروني أو رقم هاتفك" 
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">نوع الطلب</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" 
+                                       name="type" 
+                                       value="مشترك جديد" 
+                                       required>
+                                <span>أريد الاشتراك في خدماتكم</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" 
+                                       name="type" 
+                                       value="صيانة" 
+                                       required>
+                                <span>لدي مشكلة في الإنترنت</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">معلومات إضافية (اختياري)</label>
+                        <textarea name="addInfo" 
+                                  class="form-textarea" 
+                                  placeholder="أضف أي معلومات إضافية تساعدنا في خدمتك بشكل أفضل"
+                                  maxlength="1000"></textarea>
+                    </div>
+
+                    <button type="submit" class="form-submit">
+                        <span>إرسال الرسالة</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
             </div>
         </div>
     </div>
-    <div class="end-message"></div>
-    <div class="disable"></div>
+</section>
+
+<!-- Success Message Modal -->
+<div class="modal-overlay" id="contactSuccessModal">
+    <div class="modal">
+        <div style="text-align: center; padding: 2rem;">
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                        border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+                        margin: 0 auto 1.5rem;">
+                <i class="fa-solid fa-check" style="color: white; font-size: 2.5rem;"></i>
+            </div>
+            <h2 style="font-size: 1.75rem; margin-bottom: 1rem;">تم إرسال رسالتك بنجاح!</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                شكراً لتواصلك معنا. سنقوم بالرد عليك في أقرب وقت ممكن.
+            </p>
+            <button class="btn btn-primary" onclick="closeContactSuccessModal()">
+                <span>حسناً</span>
+            </button>
+        </div>
+    </div>
 </div>
 
+<script>
+    function closeContactSuccessModal() {
+        document.getElementById('contactSuccessModal').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    async function handleContactSubmit(event) {
+        event.preventDefault();
+        const form = event.target;
+        const formData = new FormData(form);
+
+        try {
+            const response = await fetch('/emails', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(Object.fromEntries(formData))
+            });
+
+            if (response.ok) {
+                document.getElementById('contactSuccessModal').classList.add('active');
+                document.body.style.overflow = 'hidden';
+                form.reset();
+            } else {
+                alert('حدث خطأ أثناء إرسال الرسالة. يرجى المحاولة مرة أخرى.');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('حدث خطأ أثناء إرسال الرسالة. يرجى المحاولة مرة أخرى.');
+        }
+
+        return false;
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('contactSuccessModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeContactSuccessModal();
+        }
+    });
+</script>

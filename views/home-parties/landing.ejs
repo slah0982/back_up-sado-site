@@ -1,47 +1,132 @@
-<div class="landing" id="landing">
-    <div class="active slide slide-1"right="0">
-        <div class="text">
-            <h1> خدمات الانترنت </h1>
-            <p>
-                تسعى شركتنا إلى أن تكون رقم واحد للزبائن الراغبين في الحصول على خدمات إنترنت ذات سرعة عالية
-            </p>
-            <a href="#services"> اعرف المزيد عن خدماتنا </a>
-        </div>
-        <div class="pic">
-            <div class="img">
-                <img src="images/18146.png" alt="ecommerce-3562005_1280">
+<!-- Hero Section -->
+<section class="landing" id="landing">
+    <!-- Slide 1 - خدمات الإنترنت -->
+    <div class="slide active" data-slide="1">
+        <div class="container">
+            <div class="slide-content">
+                <div class="slide-text">
+                    <h1>خدمات إنترنت فائقة السرعة</h1>
+                    <p>
+                        نقدم لكم أفضل خدمات الإنترنت في ليبيا بسرعات عالية وأسعار تنافسية.
+                        استمتع بتجربة إنترنت سلسة وموثوقة مع شركة سادو للاتصالات والتقنية.
+                    </p>
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;">
+                        <a href="#services" class="btn btn-primary">
+                            <span>استكشف خدماتنا</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                        <a href="#packages" class="btn btn-outline">
+                            <span>اطلع على الباقات</span>
+                            <i class="fa-solid fa-wifi"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="slide-image">
+                    <img src="images/18146.png" alt="خدمات الإنترنت">
+                </div>
             </div>
         </div>
     </div>
-    <div class="slide slide-2" right="100">
-        <div class="text">
-            <h1>شـركـة سـادو للإتصلات و التقنية</h1>
-            <p>
-            
-                هي شركة خاصة مختصة في تقديم حلول متكاملة في مجالات الاتصالات السلكية واللاسلكية ووسائل الاعلام والأمن وتكنولوجيا المعلومات
-                يقدم مهندسونا ذوي المهارات العالية باقة من الخدمات تخص تقنية المعلومات و الانترنت عن بعد و خدمة الخطوط المخصصة و تجهيز و اعداد بنية تحتية للشبكات وتدريب و استشارات
-            
-            </p>
-            <a href="#about-us">اعرف المزيد</a>
-        </div>
-        <div class="pic">
-            <div class="img">
-                <img src="images/social-media.png" alt="sol-1">
+
+    <!-- Slide 2 - عن الشركة -->
+    <div class="slide" data-slide="2">
+        <div class="container">
+            <div class="slide-content">
+                <div class="slide-text">
+                    <h1>شركة سادو للاتصالات والتقنية</h1>
+                    <p>
+                        شركة رائدة في مجال الاتصالات السلكية واللاسلكية، نقدم حلولاً متكاملة
+                        في تقنية المعلومات والأمن والطاقة المتجددة بأعلى معايير الجودة.
+                    </p>
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;">
+                        <a href="#about-us" class="btn btn-primary">
+                            <span>اعرف المزيد عنا</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                        <a href="#contact-us" class="btn btn-outline">
+                            <span>تواصل معنا</span>
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="slide-image">
+                    <img src="images/social-media.png" alt="شركة سادو">
+                </div>
             </div>
         </div>
     </div>
-    <% slides.forEach((slide,i) => { %>
-        <div class="slide sl-data">
-            <div class="img">
-                <img src="Slides/<%= slide.path %>" alt="<%= slide.name %>">
+
+    <!-- Dynamic Slides from Database -->
+    <% slides.forEach((slide, i) => { %>
+        <div class="slide" data-slide="<%= i + 3 %>">
+            <div class="container">
+                <div class="slide-content" style="grid-template-columns: 1fr;">
+                    <div class="slide-image" style="text-align: center;">
+                        <img src="Slides/<%= slide.path %>" 
+                             alt="<%= slide.name %>" 
+                             style="max-height: 600px; width: auto; margin: 0 auto;">
+                    </div>
+                </div>
             </div>
         </div>
     <% }) %> 
-    <div class="points">
-        <i class="active fa-solid fa-circle"></i>
-        <i class="fa-solid fa-circle"></i>
+
+    <!-- Slide Indicators -->
+    <div class="slide-indicators">
+        <button class="slide-indicator active" data-slide="1" aria-label="الشريحة 1"></button>
+        <button class="slide-indicator" data-slide="2" aria-label="الشريحة 2"></button>
         <% for(let i = 0; i < slides.length; i++){ %>
-            <i class="fa-solid fa-circle"></i>
+            <button class="slide-indicator" data-slide="<%= i + 3 %>" aria-label="الشريحة <%= i + 3 %>"></button>
         <% } %> 
     </div>
-</div>
+</section>
+
+<script>
+    // Modern Slider
+    (function() {
+        const slides = document.querySelectorAll('.landing .slide');
+        const indicators = document.querySelectorAll('.slide-indicator');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function showSlide(index) {
+            // Remove active class from all
+            slides.forEach(s => s.classList.remove('active'));
+            indicators.forEach(i => i.classList.remove('active'));
+
+            // Add active class to current
+            slides[index].classList.add('active');
+            indicators[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function startSlider() {
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        function stopSlider() {
+            clearInterval(slideInterval);
+        }
+
+        // Indicator click handlers
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+                stopSlider();
+                startSlider();
+            });
+        });
+
+        // Pause on hover
+        document.querySelector('.landing').addEventListener('mouseenter', stopSlider);
+        document.querySelector('.landing').addEventListener('mouseleave', startSlider);
+
+        // Start slider
+        startSlider();
+    })();
+</script>

@@ -1,44 +1,269 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/unifi.css">
-    <title>404</title>
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <title>404 - الصفحة غير موجودة</title>
 </head>
 <body>
-    <div class="content">
-        <h1><span>4</span>0<span>4</span></h1>
-        <p>نأسف لم يتم العثورعلي الرابط</p>
-        <a href="/">العودة للرأسية</a>
+    <div class="error-container">
+        <div class="error-content">
+            <div class="error-animation">
+                <div class="error-404">
+                    <span class="four">4</span>
+                    <span class="zero">0</span>
+                    <span class="four">4</span>
+                </div>
+            </div>
+            
+            <h1 class="error-title">الصفحة غير موجودة</h1>
+            <p class="error-description">
+                عذراً، الصفحة التي تبحث عنها غير موجودة أو تم نقلها إلى عنوان آخر
+            </p>
+            
+            <div class="error-actions">
+                <a href="/" class="btn btn-primary">
+                    <i class="fa-solid fa-home"></i>
+                    <span>العودة للصفحة الرئيسية</span>
+                </a>
+                <button onclick="window.history.back()" class="btn btn-outline">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <span>الرجوع للخلف</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="error-illustration">
+            <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background circles -->
+                <circle cx="250" cy="250" r="200" fill="#f7fafc" opacity="0.3"/>
+                <circle cx="250" cy="250" r="150" fill="#edf2f7" opacity="0.5"/>
+                <circle cx="250" cy="250" r="100" fill="#e2e8f0" opacity="0.7"/>
+                
+                <!-- Sad face -->
+                <circle cx="250" cy="250" r="80" fill="#667eea" opacity="0.2"/>
+                <circle cx="220" cy="230" r="8" fill="#667eea"/>
+                <circle cx="280" cy="230" r="8" fill="#667eea"/>
+                <path d="M 210 280 Q 250 260 290 280" stroke="#667eea" stroke-width="4" fill="none" stroke-linecap="round"/>
+            </svg>
+        </div>
     </div>
 </body>
-</html>
 
 <style>
-    .content{
-        padding: var(--main-side-padding);
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Cairo', sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
-        flex-direction: column;
-        gap: 20px;
+        padding: 2rem;
+        overflow-x: hidden;
     }
-    .content h1{
-        font-size: 70px;
-        color: var(--second-color);
+
+    .error-container {
+        max-width: 1200px;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
     }
-    .content h1 span{
-        color: var(--main-color);
+
+    .error-content {
+        color: white;
+        text-align: right;
     }
-    .content a{
-        color: var(--main-color);
-        border-bottom: 2px solid var(--main-color);
+
+    .error-animation {
+        margin-bottom: 2rem;
+    }
+
+    .error-404 {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        font-size: 8rem;
+        font-weight: 900;
+        line-height: 1;
+    }
+
+    .error-404 span {
+        display: inline-block;
+        animation: bounce 2s ease-in-out infinite;
+        text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .error-404 .four:first-child {
+        animation-delay: 0s;
+    }
+
+    .error-404 .zero {
+        animation-delay: 0.2s;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .error-404 .four:last-child {
+        animation-delay: 0.4s;
+    }
+
+    .error-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .error-description {
+        font-size: 1.25rem;
+        line-height: 1.8;
+        opacity: 0.95;
+        margin-bottom: 2.5rem;
+    }
+
+    .error-actions {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 2rem;
+        font-size: 1.125rem;
+        font-weight: 600;
+        border-radius: 1rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
         cursor: pointer;
-        padding: 5px;
-        font-weight: bold;
+        border: none;
+        font-family: inherit;
+    }
+
+    .btn-primary {
+        background: white;
+        color: #667eea;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-outline {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+    }
+
+    .btn-outline:hover {
+        background: white;
+        color: #667eea;
+        transform: translateY(-3px);
+    }
+
+    .error-illustration {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .error-illustration svg {
+        width: 100%;
+        max-width: 400px;
+        filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.2));
+    }
+
+    @keyframes bounce {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .error-container {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .error-content {
+            text-align: center;
+        }
+
+        .error-404 {
+            font-size: 6rem;
+        }
+
+        .error-title {
+            font-size: 2rem;
+        }
+
+        .error-description {
+            font-size: 1.125rem;
+        }
+
+        .error-actions {
+            justify-content: center;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .error-404 {
+            font-size: 4rem;
+        }
+
+        .error-title {
+            font-size: 1.75rem;
+        }
+
+        .error-description {
+            font-size: 1rem;
+        }
+
+        .btn {
+            padding: 0.875rem 1.5rem;
+            font-size: 1rem;
+        }
+
+        .error-actions {
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .btn {
+            width: 100%;
+            justify-content: center;
+        }
     }
 </style>
+</html>
