@@ -44,7 +44,7 @@ const upload = multer({
 });
 
 // المسارات
-router.get('/send-email-to-support', supportController.getSupportEmailPage);
-router.post('/send-email-to-support', upload.single('attachment'), supportController.postSupportEmail);
+router.get('/', supportController.getSupportEmailPage);
+router.post('/', upload.single('attachment'), supportController.postSupportEmail);
 
 module.exports = router;

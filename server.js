@@ -52,7 +52,7 @@ const supportrouter = require("./routers/support-router")
 
 app.use("/",indexrouter)
 app.use("/admin",adminrouter)
-app.use("/",supportrouter)
+app.use("/send-email-to-support",supportrouter)
 
 app.use((req, res, next) => {
     res.status(404).render('404Page')
