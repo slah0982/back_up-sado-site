@@ -116,6 +116,24 @@ exports.sendNewMessageNotification = (messageData) => {
                         </div>
                         ` : ''}
                         
+                        ${messageData.latitude && messageData.longitude ? `
+                        <div class="info-row">
+                            <span class="label">الموقع:</span>
+                            <div class="value" style="margin-top: 10px;">
+                                <p><strong>خط العرض:</strong> ${messageData.latitude}</p>
+                                <p><strong>خط الطول:</strong> ${messageData.longitude}</p>
+                                ${messageData.locationAddress ? `<p><strong>العنوان:</strong> ${messageData.locationAddress}</p>` : ''}
+                                <p style="margin-top: 10px;">
+                                    <a href="https://www.google.com/maps?q=${messageData.latitude},${messageData.longitude}" 
+                                       target="_blank"
+                                       style="background-color: #4CAF50; color: white; padding: 8px 16px; text-decoration: none; border-radius: 5px; display: inline-block;">
+                                        عرض على خرائط Google
+                                    </a>
+                                </p>
+                            </div>
+                        </div>
+                        ` : ''}
+                        
                         <div class="footer">
                             <p>تم إرسال هذا الإيميل تلقائياً من نظام إدارة الرسائل</p>
                             <p>التاريخ: ${new Date().toLocaleDateString('ar-ly', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: 'numeric' })}</p>

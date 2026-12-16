@@ -159,6 +159,51 @@
                           maxlength="1000"></textarea>
             </div>
 
+            <!-- Location Selection -->
+            <div class="form-group">
+                <label class="form-label">تحديد موقع التركيب</label>
+                <div class="radio-group" style="margin-bottom: 1rem;">
+                    <label class="radio-option">
+                        <input type="radio" 
+                               name="locationType" 
+                               value="current" 
+                               id="serviceCurrentLocationRadio"
+                               checked>
+                        <span>موقعي الحالي</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" 
+                               name="locationType" 
+                               value="custom"
+                               id="serviceCustomLocationRadio">
+                        <span>تحديد موقع آخر على الخريطة</span>
+                    </label>
+                </div>
+                
+                <!-- Current Location Button -->
+                <div id="serviceCurrentLocationSection" style="margin-top: 1rem;">
+                    <button type="button" class="btn-location" onclick="getServiceCurrentLocation()" id="getServiceLocationBtn">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                        <span>الحصول على موقعي الحالي</span>
+                    </button>
+                    <div id="serviceCurrentLocationStatus" style="margin-top: 0.5rem; font-size: 0.9rem;"></div>
+                </div>
+
+                <!-- Map Section -->
+                <div id="serviceMapSection" style="display: none; margin-top: 1rem;">
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                        انقر على الخريطة لتحديد موقع التركيب
+                    </p>
+                    <div id="serviceMap" style="height: 300px; border-radius: 8px; border: 2px solid #e0e0e0;"></div>
+                    <div id="serviceMapLocationStatus" style="margin-top: 0.5rem; font-size: 0.9rem;"></div>
+                </div>
+            </div>
+
+            <!-- Hidden Location Fields -->
+            <input type="hidden" name="latitude" id="serviceLatitude">
+            <input type="hidden" name="longitude" id="serviceLongitude">
+            <input type="hidden" name="locationAddress" id="serviceLocationAddress">
+
             <button type="submit" class="form-submit">
                 <span>إرسال الطلب</span>
                 <i class="fa-solid fa-paper-plane"></i>
@@ -187,7 +232,222 @@
     </div>
 </div>
 
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+    .btn-location {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-location:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-location:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .location-status-success {
+        color: #4caf50;
+        font-weight: 500;
+    }
+
+    .location-status-error {
+        color: #f44336;
+        font-weight: 500;
+    }
+
+    .location-status-info {
+        color: #667eea;
+        font-weight: 500;
+    }
+
+    #serviceMap {
+        z-index: 1;
+    }
+</style>
+
 <script>
+    let serviceMap = null;
+    let serviceMarker = null;
+
+    // طلب الموقع عند تحميل الصفحة
+    function requestServiceLocation() {
+        // تم إزالة الطلب التلقائي - الآن يجب على المستخدم اختيار
+    }
+
+    // طلب الموقع عند التحميل
+    // window.addEventListener('load', requestServiceLocation); // تم التعطيل
+
+    // تبديل بين الموقع الحالي والخريطة
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentRadio = document.getElementById('serviceCurrentLocationRadio');
+        const customRadio = document.getElementById('serviceCustomLocationRadio');
+        const currentSection = document.getElementById('serviceCurrentLocationSection');
+        const mapSection = document.getElementById('serviceMapSection');
+
+        if (currentRadio && customRadio) {
+            currentRadio.addEventListener('change', function() {
+                if (this.checked) {
+                    currentSection.style.display = 'block';
+                    mapSection.style.display = 'none';
+                }
+            });
+
+            customRadio.addEventListener('change', function() {
+                if (this.checked) {
+                    currentSection.style.display = 'none';
+                    mapSection.style.display = 'block';
+                    initServiceMap();
+                }
+            });
+        }
+    });
+
+    // الحصول على الموقع الحالي
+    function getServiceCurrentLocation() {
+        const btn = document.getElementById('getServiceLocationBtn');
+        const status = document.getElementById('serviceCurrentLocationStatus');
+        
+        btn.disabled = true;
+        status.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري تحديد موقعك...';
+        status.className = 'location-status-info';
+
+        if (!navigator.geolocation) {
+            status.innerHTML = '<i class="fa-solid fa-xmark"></i> المتصفح لا يدعم تحديد الموقع';
+            status.className = 'location-status-error';
+            btn.disabled = false;
+            return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+                
+                document.getElementById('serviceLatitude').value = lat;
+                document.getElementById('serviceLongitude').value = lon;
+                
+                status.innerHTML = '<i class="fa-solid fa-check"></i> تم تحديد موقعك بنجاح!';
+                status.className = 'location-status-success';
+                
+                // جلب العنوان
+                fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=ar`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.display_name) {
+                            document.getElementById('serviceLocationAddress').value = data.display_name;
+                            status.innerHTML = `<i class="fa-solid fa-check"></i> تم تحديد موقعك: ${data.display_name.substring(0, 50)}...`;
+                        }
+                    })
+                    .catch(err => console.log('تعذر الحصول على العنوان'));
+                
+                btn.disabled = false;
+            },
+            function(error) {
+                let errorMsg = '';
+                switch(error.code) {
+                    case error.PERMISSION_DENIED:
+                        errorMsg = 'تم رفض الإذن. يرجى السماح بالوصول للموقع';
+                        break;
+                    case error.POSITION_UNAVAILABLE:
+                        errorMsg = 'معلومات الموقع غير متوفرة';
+                        break;
+                    case error.TIMEOUT:
+                        errorMsg = 'انتهت مهلة طلب الموقع';
+                        break;
+                    default:
+                        errorMsg = 'حدث خطأ في تحديد الموقع';
+                }
+                status.innerHTML = `<i class="fa-solid fa-xmark"></i> ${errorMsg}`;
+                status.className = 'location-status-error';
+                btn.disabled = false;
+            }
+        );
+    }
+
+    // تهيئة الخريطة للخدمات
+    function initServiceMap() {
+        if (serviceMap) {
+            return;
+        }
+
+        const defaultLat = 32.8872;
+        const defaultLon = 13.1913;
+
+        serviceMap = L.map('serviceMap').setView([defaultLat, defaultLon], 13);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(serviceMap);
+
+        serviceMap.on('click', function(e) {
+            const lat = e.latlng.lat;
+            const lon = e.latlng.lng;
+
+            if (serviceMarker) {
+                serviceMap.removeLayer(serviceMarker);
+            }
+
+            serviceMarker = L.marker([lat, lon]).addTo(serviceMap);
+            serviceMarker.bindPopup('موقع التركيب').openPopup();
+
+            document.getElementById('serviceLatitude').value = lat;
+            document.getElementById('serviceLongitude').value = lon;
+
+            const status = document.getElementById('serviceMapLocationStatus');
+            status.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الحصول على العنوان...';
+            status.className = 'location-status-info';
+
+            fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=ar`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.display_name) {
+                        document.getElementById('serviceLocationAddress').value = data.display_name;
+                        status.innerHTML = `<i class="fa-solid fa-map-marker-alt"></i> ${data.display_name.substring(0, 100)}`;
+                        status.className = 'location-status-success';
+                    } else {
+                        status.innerHTML = `<i class="fa-solid fa-check"></i> تم تحديد الموقع (${lat.toFixed(5)}, ${lon.toFixed(5)})`;
+                        status.className = 'location-status-success';
+                    }
+                })
+                .catch(err => {
+                    status.innerHTML = `<i class="fa-solid fa-check"></i> تم تحديد الموقع (${lat.toFixed(5)}, ${lon.toFixed(5)})`;
+                    status.className = 'location-status-success';
+                });
+        });
+
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    const userLat = position.coords.latitude;
+                    const userLon = position.coords.longitude;
+                    serviceMap.setView([userLat, userLon], 15);
+                },
+                function(error) {
+                    console.log('تعذر تحديد موقعك على الخريطة');
+                }
+            );
+        }
+    }
+
     function openServiceModal(button) {
         const serviceCard = button.closest('.service-card');
         const serviceType = serviceCard.getAttribute('data-service');
@@ -210,20 +470,45 @@
         event.preventDefault();
         const form = event.target;
         const formData = new FormData(form);
+        const data = Object.fromEntries(formData);
+        
+        // التحقق من وجود الموقع
+        const lat = document.getElementById('serviceLatitude').value;
+        const lon = document.getElementById('serviceLongitude').value;
+        
+        if (!lat || !lon) {
+            alert('يرجى تحديد موقع التركيب أولاً');
+            return false;
+        }
+        
+        // إضافة حقل type لتوافق مع المودل الحالي
+        data.type = data.serviceType;
 
         try {
-            const response = await fetch('/api/service-request', {
+            const response = await fetch('/emails', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify(Object.fromEntries(formData))
+                body: JSON.stringify(data)
             });
 
             if (response.ok) {
                 closeServiceModal();
                 document.getElementById('successModal').classList.add('active');
                 form.reset();
+                
+                // إعادة تعيين الخريطة والحالة
+                document.getElementById('serviceCurrentLocationRadio').checked = true;
+                document.getElementById('serviceCurrentLocationSection').style.display = 'block';
+                document.getElementById('serviceMapSection').style.display = 'none';
+                document.getElementById('serviceCurrentLocationStatus').innerHTML = '';
+                document.getElementById('serviceMapLocationStatus').innerHTML = '';
+                
+                if (serviceMarker) {
+                    serviceMap.removeLayer(serviceMarker);
+                    serviceMarker = null;
+                }
             } else {
                 alert('حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى.');
             }

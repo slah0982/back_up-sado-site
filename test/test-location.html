@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار طلب الموقع الجغرافي</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .status {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-right: 4px solid;
+        }
+        .status.info {
+            background-color: #e3f2fd;
+            border-color: #2196f3;
+            color: #1976d2;
+        }
+        .status.success {
+            background-color: #e8f5e9;
+            border-color: #4caf50;
+            color: #2e7d32;
+        }
+        .status.error {
+            background-color: #ffebee;
+            border-color: #f44336;
+            color: #c62828;
+        }
+        .data-box {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+        }
+        .data-row {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+        .label {
+            font-weight: bold;
+            color: #667eea;
+            display: inline-block;
+            width: 150px;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px 5px;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .map-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: #4caf50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .map-link:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+        .instructions {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            border-right: 4px solid #ffc107;
+            margin: 20px 0;
+            color: #856404;
+        }
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(102, 126, 234, 0.3);
+            border-radius: 50%;
+            border-top-color: #667eea;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 اختبار طلب الموقع الجغرافي</h1>
+
+        <div class="instructions">
+            <strong>📋 التعليمات:</strong>
+            <ul style="margin: 10px 0; padding-right: 20px;">
+                <li>اضغط على "طلب الموقع" للحصول على إحداثياتك الجغرافية</li>
+                <li>سيطلب المتصفح إذناً - اختر "السماح"</li>
+                <li>سيتم عرض خط العرض والطول والعنوان (إن وجد)</li>
+                <li>يمكنك فتح الموقع في خرائط Google للتحقق من الدقة</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin: 20px 0;">
+            <button id="requestBtn" onclick="requestLocation()">
+                📍 طلب الموقع
+            </button>
+            <button id="clearBtn" onclick="clearData()" style="display: none;">
+                🗑️ مسح البيانات
+            </button>
+        </div>
+
+        <div id="status"></div>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        let locationData = {
+            latitude: null,
+            longitude: null,
+            address: null
+        };
+
+        function showStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+
+        function showLoading() {
+            showStatus('<span class="loading"></span> جاري الحصول على موقعك...', 'info');
+        }
+
+        function requestLocation() {
+            const btn = document.getElementById('requestBtn');
+            btn.disabled = true;
+            showLoading();
+            document.getElementById('result').innerHTML = '';
+
+            if (!navigator.geolocation) {
+                showStatus('❌ المتصفح لا يدعم تحديد الموقع الجغرافي', 'error');
+                btn.disabled = false;
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                // Success
+                function(position) {
+                    locationData.latitude = position.coords.latitude;
+                    locationData.longitude = position.coords.longitude;
+
+                    showStatus('✅ تم الحصول على الإحداثيات بنجاح!', 'success');
+                    displayLocationData();
+                    
+                    // جلب العنوان
+                    fetchAddress();
+                },
+                // Error
+                function(error) {
+                    btn.disabled = false;
+                    let errorMessage = '';
+                    
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMessage = '❌ تم رفض الإذن. يرجى السماح بالوصول للموقع من إعدادات المتصفح.';
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMessage = '❌ معلومات الموقع غير متوفرة.';
+                            break;
+                        case error.TIMEOUT:
+                            errorMessage = '⏱️ انتهت مهلة طلب الموقع.';
+                            break;
+                        default:
+                            errorMessage = '❌ حدث خطأ غير معروف.';
+                    }
+                    
+                    showStatus(errorMessage, 'error');
+                }
+            );
+        }
+
+        function fetchAddress() {
+            showStatus('🔍 جاري البحث عن العنوان...', 'info');
+
+            const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${locationData.latitude}&lon=${locationData.longitude}&accept-language=ar`;
+
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.display_name) {
+                        locationData.address = data.display_name;
+                        showStatus('✅ تم الحصول على جميع المعلومات بنجاح!', 'success');
+                        displayLocationData();
+                    } else {
+                        showStatus('⚠️ تم الحصول على الإحداثيات فقط (العنوان غير متوفر)', 'info');
+                    }
+                    document.getElementById('requestBtn').disabled = false;
+                    document.getElementById('clearBtn').style.display = 'inline-block';
+                })
+                .catch(error => {
+                    console.error('Error fetching address:', error);
+                    showStatus('⚠️ تم الحصول على الإحداثيات فقط (فشل البحث عن العنوان)', 'info');
+                    document.getElementById('requestBtn').disabled = false;
+                    document.getElementById('clearBtn').style.display = 'inline-block';
+                });
+        }
+
+        function displayLocationData() {
+            const resultDiv = document.getElementById('result');
+            
+            let html = '<div class="data-box">';
+            html += '<h3 style="color: #667eea; margin-top: 0;">📊 بيانات الموقع:</h3>';
+            
+            html += '<div class="data-row">';
+            html += '<span class="label">خط العرض:</span>';
+            html += `<span>${locationData.latitude || 'لا يوجد'}</span>`;
+            html += '</div>';
+            
+            html += '<div class="data-row">';
+            html += '<span class="label">خط الطول:</span>';
+            html += `<span>${locationData.longitude || 'لا يوجد'}</span>`;
+            html += '</div>';
+            
+            if (locationData.address) {
+                html += '<div class="data-row">';
+                html += '<span class="label">العنوان:</span>';
+                html += `<span>${locationData.address}</span>`;
+                html += '</div>';
+            }
+            
+            if (locationData.latitude && locationData.longitude) {
+                const mapsUrl = `https://www.google.com/maps?q=${locationData.latitude},${locationData.longitude}`;
+                html += '<div style="text-align: center; margin-top: 15px;">';
+                html += `<a href="${mapsUrl}" target="_blank" class="map-link">`;
+                html += '🗺️ عرض على خرائط Google';
+                html += '</a>';
+                html += '</div>';
+            }
+            
+            html += '</div>';
+            
+            // JSON للنسخ
+            html += '<div class="data-box" style="margin-top: 15px;">';
+            html += '<h3 style="color: #667eea; margin-top: 0;">📋 JSON (جاهز للنسخ):</h3>';
+            html += '<pre style="background: white; padding: 10px; border-radius: 5px; overflow-x: auto;">';
+            html += JSON.stringify({
+                latitude: locationData.latitude,
+                longitude: locationData.longitude,
+                locationAddress: locationData.address
+            }, null, 2);
+            html += '</pre>';
+            html += '</div>';
+            
+            resultDiv.innerHTML = html;
+        }
+
+        function clearData() {
+            locationData = {
+                latitude: null,
+                longitude: null,
+                address: null
+            };
+            document.getElementById('result').innerHTML = '';
+            document.getElementById('status').innerHTML = '';
+            document.getElementById('clearBtn').style.display = 'none';
+            document.getElementById('requestBtn').disabled = false;
+        }
+
+        // طلب الموقع تلقائياً عند التحميل (اختياري)
+        // window.addEventListener('load', requestLocation);
+    </script>
+</body>
+</html>
