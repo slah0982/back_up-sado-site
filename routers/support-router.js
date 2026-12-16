@@ -9,9 +9,17 @@ const path = require('path');
 const supportController = require('../controllers/support-controller');
 
 // إعداد multer لرفع الملفات
+const fs = require('fs');
+const uploadDir = path.join(__dirname, '..', 'uploads', 'support-attachments');
+
+// التأكد من وجود المجلد
+if (!fs.existsSync(uploadDir)) {
+    fs.mkdirSync(uploadDir, { recursive: true });
+}
+
 const storage = multer.diskStorage({
     destination: function (req, file, cb) {
-        cb(null, 'uploads/support-attachments/');
+        cb(null, uploadDir);
     },
     filename: function (req, file, cb) {
         // إنشاء اسم فريد للملف
@@ -46,5 +54,27 @@ const upload = multer({
 // المسارات
 router.get('/', supportController.getSupportEmailPage);
 router.post('/', upload.single('attachment'), supportController.postSupportEmail);
+
+// معالجة أخطاء multer
+router.use((error, req, res, next) => {
+    if (error instanceof multer.MulterError) {
+        if (error.code === 'LIMIT_FILE_SIZE') {
+            return res.status(400).json({
+                success: false,
+                message: 'حجم الملف كبير جداً. الحد الأقصى 5MB'
+            });
+        }
+        return res.status(400).json({
+            success: false,
+            message: 'حدث خطأ في رفع الملف: ' + error.message
+        });
+    } else if (error) {
+        return res.status(400).json({
+            success: false,
+            message: error.message
+        });
+    }
+    next();
+});
 
 module.exports = router;

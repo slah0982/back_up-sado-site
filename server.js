@@ -50,9 +50,15 @@ const indexrouter = require("./routers/index-router")
 const adminrouter = require("./routers/admin-router")
 const supportrouter = require("./routers/support-router")
 
-app.use("/",indexrouter)
-app.use("/admin",adminrouter)
-app.use("/send-email-to-support",supportrouter)
+// Logging middleware للتشخيص
+app.use((req, res, next) => {
+    console.log(`📍 ${req.method} ${req.url}`);
+    next();
+});
+
+app.use("/send-email-to-support", supportrouter)
+app.use("/admin", adminrouter)
+app.use("/", indexrouter)
 
 app.use((req, res, next) => {
     res.status(404).render('404Page')
