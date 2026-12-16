@@ -1,4 +1,5 @@
 const db = require("./index")
+const emailService = require("../services/email-service")
 
 
 const Emails = db.sequelize.define('emalis',{
@@ -43,7 +44,17 @@ exports.createEmails = (data)=>{
             secondName: data.secondName,
             email: data.email,
             addInfo: data.addInfo
-        }).then(reault => {
+        }).then(result => {
+            // إرسال إيميل إشعار بعد حفظ الرسالة بنجاح
+            emailService.sendNewMessageNotification(data)
+                .then(() => {
+                    console.log('تم إرسال إشعار الإيميل بنجاح');
+                })
+                .catch(emailError => {
+                    console.error('فشل إرسال إشعار الإيميل:', emailError);
+                    // لا نرفض الوعد هنا لأن الرسالة تم حفظها بنجاح
+                });
+            
             resolve('شكرا لمراسلتنا سيتم التواصل معك لاحقا')
         }).catch(err => reject(err))
     })

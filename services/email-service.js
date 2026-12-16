@@ -1,0 +1,147 @@
+const nodemailer = require('nodemailer');
+const emailConfig = require('../config/email-config');
+
+// إنشاء transporter باستخدام الإعدادات من email-config
+const transporter = nodemailer.createTransport({
+    host: 'mail.btt.ly', // يمكن تعديل هذا حسب السيرفر الفعلي
+    port: 587, // أو 465 للـ SSL
+    secure: false, // true للـ 465, false لباقي المنافذ
+    auth: {
+        user: emailConfig.email,
+        pass: emailConfig.password
+    },
+    tls: {
+        rejectUnauthorized: false // في حالة وجود مشاكل مع الشهادات
+    }
+});
+
+/**
+ * إرسال إيميل إشعار عند استلام رسالة جديدة
+ * @param {Object} messageData - بيانات الرسالة
+ * @returns {Promise}
+ */
+exports.sendNewMessageNotification = (messageData) => {
+    return new Promise((resolve, reject) => {
+        // التأكد من أن sendTo هو array، إذا لم يكن نحوله إلى array
+        const recipients = Array.isArray(emailConfig.sendTo) 
+            ? emailConfig.sendTo.join(', ') 
+            : emailConfig.sendTo;
+
+        const mailOptions = {
+            from: `"نظام الرسائل" <${emailConfig.email}>`,
+            to: recipients,
+            subject: `رسالة جديدة من ${messageData.firstName} ${messageData.secondName}`,
+            html: `
+                <!DOCTYPE html>
+                <html dir="rtl" lang="ar">
+                <head>
+                    <meta charset="UTF-8">
+                    <style>
+                        body {
+                            font-family: Arial, sans-serif;
+                            background-color: #f4f4f4;
+                            padding: 20px;
+                        }
+                        .container {
+                            background-color: #ffffff;
+                            padding: 30px;
+                            border-radius: 10px;
+                            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+                            max-width: 600px;
+                            margin: 0 auto;
+                        }
+                        .header {
+                            background-color: #4CAF50;
+                            color: white;
+                            padding: 15px;
+                            border-radius: 5px;
+                            text-align: center;
+                            margin-bottom: 20px;
+                        }
+                        .info-row {
+                            margin: 15px 0;
+                            padding: 10px;
+                            background-color: #f9f9f9;
+                            border-right: 4px solid #4CAF50;
+                        }
+                        .label {
+                            font-weight: bold;
+                            color: #333;
+                            display: inline-block;
+                            width: 120px;
+                        }
+                        .value {
+                            color: #666;
+                        }
+                        .footer {
+                            margin-top: 30px;
+                            padding-top: 20px;
+                            border-top: 1px solid #ddd;
+                            text-align: center;
+                            color: #999;
+                            font-size: 12px;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="container">
+                        <div class="header">
+                            <h2>رسالة جديدة من الموقع</h2>
+                        </div>
+                        
+                        <div class="info-row">
+                            <span class="label">النوع:</span>
+                            <span class="value">${messageData.type || 'غير محدد'}</span>
+                        </div>
+                        
+                        <div class="info-row">
+                            <span class="label">الاسم الأول:</span>
+                            <span class="value">${messageData.firstName || 'غير محدد'}</span>
+                        </div>
+                        
+                        <div class="info-row">
+                            <span class="label">الاسم الثاني:</span>
+                            <span class="value">${messageData.secondName || 'غير محدد'}</span>
+                        </div>
+                        
+                        <div class="info-row">
+                            <span class="label">البريد الإلكتروني:</span>
+                            <span class="value">${messageData.email || 'غير محدد'}</span>
+                        </div>
+                        
+                        ${messageData.addInfo ? `
+                        <div class="info-row">
+                            <span class="label">معلومات إضافية:</span>
+                            <div class="value" style="margin-top: 10px; white-space: pre-wrap;">${messageData.addInfo}</div>
+                        </div>
+                        ` : ''}
+                        
+                        <div class="footer">
+                            <p>تم إرسال هذا الإيميل تلقائياً من نظام إدارة الرسائل</p>
+                            <p>التاريخ: ${new Date().toLocaleDateString('ar-ly', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: 'numeric' })}</p>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `
+        };
+
+        transporter.sendMail(mailOptions, (error, info) => {
+            if (error) {
+                console.error('خطأ في إرسال الإيميل:', error);
+                reject(error);
+            } else {
+                console.log('تم إرسال الإيميل بنجاح:', info.response);
+                resolve(info);
+            }
+        });
+    });
+};
+
+/**
+ * التحقق من إعدادات الإيميل
+ * @returns {Promise}
+ */
+exports.verifyEmailConfig = () => {
+    return transporter.verify();
+};
