@@ -47,11 +47,12 @@ app.set('view engine','ejs')
 app.use(express.json())
 
 const indexrouter = require("./routers/index-router")
-
 const adminrouter = require("./routers/admin-router")
+const supportrouter = require("./routers/support-router")
 
 app.use("/",indexrouter)
 app.use("/admin",adminrouter)
+app.use("/",supportrouter)
 
 app.use((req, res, next) => {
     res.status(404).render('404Page')

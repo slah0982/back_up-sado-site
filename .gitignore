@@ -3,6 +3,10 @@ Slides
 config
 *.zip
 
+# ملفات المرفقات المؤقتة
+uploads/support-attachments/*
+!uploads/support-attachments/.gitkeep
+
 # ملفات الاختبار (اختياري - احذف هذا السطر إذا كنت تريد مشاركة ملفات الاختبار)
 # test/
 

@@ -202,12 +202,6 @@
     </div>
 </div>
 
-<!-- Leaflet CSS -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-
-<!-- Leaflet JS -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
 <style>
     .btn-location {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -318,16 +312,16 @@
                 status.innerHTML = '<i class="fa-solid fa-check"></i> تم تحديد موقعك بنجاح!';
                 status.className = 'location-status-success';
                 
-                // جلب العنوان
-                fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=ar`)
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.display_name) {
-                            document.getElementById('contactLocationAddress').value = data.display_name;
-                            status.innerHTML = `<i class="fa-solid fa-check"></i> تم تحديد موقعك: ${data.display_name.substring(0, 50)}...`;
-                        }
+                // جلب العنوان (محسّن)
+                getAddressFromCoords(lat, lon)
+                    .then(address => {
+                        document.getElementById('contactLocationAddress').value = address;
+                        const displayAddress = address.length > 50 ? address.substring(0, 50) + '...' : address;
+                        status.innerHTML = `<i class="fa-solid fa-check"></i> تم تحديد موقعك: ${displayAddress}`;
                     })
-                    .catch(err => console.log('تعذر الحصول على العنوان'));
+                    .catch(err => {
+                        console.log('تعذر الحصول على العنوان');
+                    });
                 
                 btn.disabled = false;
             },
@@ -391,18 +385,13 @@
             status.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الحصول على العنوان...';
             status.className = 'location-status-info';
 
-            // جلب العنوان
-            fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=ar`)
-                .then(response => response.json())
-                .then(data => {
-                    if (data.display_name) {
-                        document.getElementById('contactLocationAddress').value = data.display_name;
-                        status.innerHTML = `<i class="fa-solid fa-map-marker-alt"></i> ${data.display_name.substring(0, 100)}`;
-                        status.className = 'location-status-success';
-                    } else {
-                        status.innerHTML = `<i class="fa-solid fa-check"></i> تم تحديد الموقع (${lat.toFixed(5)}, ${lon.toFixed(5)})`;
-                        status.className = 'location-status-success';
-                    }
+            // جلب العنوان (محسّن)
+            getAddressFromCoords(lat, lon)
+                .then(address => {
+                    document.getElementById('contactLocationAddress').value = address;
+                    const displayAddress = address.length > 100 ? address.substring(0, 100) : address;
+                    status.innerHTML = `<i class="fa-solid fa-map-marker-alt"></i> ${displayAddress}`;
+                    status.className = 'location-status-success';
                 })
                 .catch(err => {
                     status.innerHTML = `<i class="fa-solid fa-check"></i> تم تحديد الموقع (${lat.toFixed(5)}, ${lon.toFixed(5)})`;

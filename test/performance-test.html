@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار الأداء - Leaflet + Location Helper</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #667eea;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            background: #f0f0f0;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 اختبار أداء Location Helper</h1>
+
+    <div class="test-section">
+        <h2>1. التحقق من تحميل المكتبات</h2>
+        <div id="libraries-check"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>2. اختبار Cache</h2>
+        <button onclick="testCache()">اختبار الـ Cache</button>
+        <div id="cache-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>3. قياس الأداء</h2>
+        <button onclick="testPerformance()">قياس السرعة</button>
+        <div id="performance-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>4. حجم الـ Cache</h2>
+        <button onclick="showCacheSize()">عرض حجم الـ Cache</button>
+        <div id="cache-size"></div>
+    </div>
+
+    <!-- تحميل المكتبات -->
+    <script src="../public/JS/leaflet/leaflet.js"></script>
+    <script src="../public/JS/location-helper.js"></script>
+
+    <script>
+        // 1. التحقق من تحميل المكتبات
+        window.addEventListener('load', function() {
+            const checkDiv = document.getElementById('libraries-check');
+            let html = '';
+
+            // التحقق من Leaflet
+            if (typeof L !== 'undefined') {
+                html += '<div class="result success">✅ Leaflet.js تم تحميله بنجاح</div>';
+            } else {
+                html += '<div class="result error">❌ Leaflet.js لم يتم تحميله</div>';
+            }
+
+            // التحقق من Location Helper
+            if (typeof getAddressFromCoords !== 'undefined') {
+                html += '<div class="result success">✅ Location Helper تم تحميله بنجاح</div>';
+            } else {
+                html += '<div class="result error">❌ Location Helper لم يتم تحميله</div>';
+            }
+
+            checkDiv.innerHTML = html;
+        });
+
+        // 2. اختبار الـ Cache
+        async function testCache() {
+            const resultDiv = document.getElementById('cache-result');
+            resultDiv.innerHTML = '<div class="result info">⏳ جاري الاختبار...</div>';
+
+            const lat = 32.8872;
+            const lon = 13.1913;
+
+            try {
+                // الطلب الأول - سيستدعي API
+                const start1 = performance.now();
+                const address1 = await getAddressFromCoords(lat, lon);
+                const time1 = (performance.now() - start1).toFixed(2);
+
+                // الطلب الثاني - سيستخدم Cache
+                const start2 = performance.now();
+                const address2 = await getAddressFromCoords(lat, lon);
+                const time2 = (performance.now() - start2).toFixed(2);
+
+                let html = `
+                    <div class="result success">
+                        <strong>✅ الاختبار نجح!</strong><br>
+                        📍 الموقع: ${address1.substring(0, 50)}...<br><br>
+                        
+                        <strong>الطلب الأول (من API):</strong> ${time1}ms<br>
+                        <strong>الطلب الثاني (من Cache):</strong> ${time2}ms<br><br>
+                        
+                        <strong>التحسين:</strong> ${(time1 / time2).toFixed(0)}x أسرع 🚀
+                    </div>
+                `;
+
+                resultDiv.innerHTML = html;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="result error">❌ فشل الاختبار: ${error.message}</div>`;
+            }
+        }
+
+        // 3. قياس الأداء
+        async function testPerformance() {
+            const resultDiv = document.getElementById('performance-result');
+            resultDiv.innerHTML = '<div class="result info">⏳ جاري قياس الأداء...</div>';
+
+            const locations = [
+                { lat: 32.8872, lon: 13.1913 },
+                { lat: 32.8900, lon: 13.1800 },
+                { lat: 32.8750, lon: 13.2000 }
+            ];
+
+            let totalTime = 0;
+            let results = [];
+
+            for (const loc of locations) {
+                const start = performance.now();
+                await getAddressFromCoords(loc.lat, loc.lon);
+                const time = performance.now() - start;
+                totalTime += time;
+                results.push(time.toFixed(2));
+            }
+
+            const avgTime = (totalTime / locations.length).toFixed(2);
+
+            let html = `
+                <div class="result success">
+                    <strong>✅ تم قياس ${locations.length} مواقع</strong><br><br>
+                    
+                    <strong>الأوقات:</strong><br>
+                    ${results.map((time, i) => `الموقع ${i+1}: ${time}ms`).join('<br>')}<br><br>
+                    
+                    <strong>متوسط الوقت:</strong> ${avgTime}ms<br>
+                    <strong>إجمالي الوقت:</strong> ${totalTime.toFixed(2)}ms
+                </div>
+            `;
+
+            resultDiv.innerHTML = html;
+        }
+
+        // 4. عرض حجم الـ Cache
+        function showCacheSize() {
+            const sizeDiv = document.getElementById('cache-size');
+            
+            if (typeof locationCache !== 'undefined') {
+                const size = locationCache.size;
+                const maxSize = 100;
+                const percentage = ((size / maxSize) * 100).toFixed(1);
+
+                let html = `
+                    <div class="result info">
+                        <strong>📊 حجم الـ Cache الحالي:</strong> ${size} / ${maxSize} موقع<br>
+                        <strong>الاستخدام:</strong> ${percentage}%<br><br>
+                        
+                        ${size === 0 ? '⚠️ لم يتم حفظ أي مواقع بعد' : '✅ يعمل بشكل صحيح'}
+                    </div>
+                `;
+
+                sizeDiv.innerHTML = html;
+            } else {
+                sizeDiv.innerHTML = '<div class="result error">❌ locationCache غير متاح</div>';
+            }
+        }
+    </script>
+</body>
+</html>

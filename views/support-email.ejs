@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %></title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/JS/leaflet/leaflet.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            width: 100%;
+            padding: 40px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-label.required::after {
+            content: " *";
+            color: #f44336;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option:hover {
+            border-color: #667eea;
+            background-color: #f8f9ff;
+        }
+
+        .radio-option input[type="radio"] {
+            margin-left: 10px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"]:checked + span {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .file-upload-wrapper {
+            position: relative;
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .file-upload-wrapper:hover {
+            background-color: #f8f9ff;
+            border-color: #764ba2;
+        }
+
+        .file-upload-wrapper input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-upload-icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .file-upload-text {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .file-name {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #e8f5e9;
+            border-radius: 5px;
+            color: #2e7d32;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .btn-location {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-location:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-location:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .location-status {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .location-status.success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .location-status.error {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+
+        .location-status.info {
+            background-color: #e3f2fd;
+            color: #1976d2;
+        }
+
+        #map {
+            height: 300px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .form-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            margin-top: 30px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .form-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .modal-icon i {
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        .modal h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.75rem;
+        }
+
+        .modal p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .modal-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📧 إرسال رسالة للدعم الفني</h1>
+            <p>املأ النموذج التالي وسنتواصل معك في أقرب وقت</p>
+        </div>
+
+        <form id="supportForm" enctype="multipart/form-data">
+            <!-- الاسم الكامل -->
+            <div class="form-group">
+                <label class="form-label required">الاسم الكامل</label>
+                <input type="text" 
+                       name="fullName" 
+                       class="form-input" 
+                       placeholder="أدخل اسمك الكامل" 
+                       required>
+            </div>
+
+            <!-- البريد الإلكتروني أو رقم الهاتف -->
+            <div class="form-group">
+                <label class="form-label required">البريد الإلكتروني أو رقم الهاتف</label>
+                <input type="text" 
+                       name="email" 
+                       class="form-input" 
+                       placeholder="أدخل بريدك الإلكتروني أو رقم هاتفك" 
+                       required>
+            </div>
+
+            <!-- نوع الطلب -->
+            <div class="form-group">
+                <label class="form-label required">نوع الطلب</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="type" value="أريد الاشتراك في خدماتكم" required>
+                        <span>أريد الاشتراك في خدماتكم</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="type" value="لدي مشكلة في الإنترنت" required>
+                        <span>لدي مشكلة في الإنترنت</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- تحديد الموقع -->
+            <div class="form-group">
+                <label class="form-label required">تحديد الموقع</label>
+                <div class="radio-group" style="margin-bottom: 15px;">
+                    <label class="radio-option">
+                        <input type="radio" name="locationType" value="current" id="currentLocationRadio" checked>
+                        <span>موقعي الحالي</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="locationType" value="custom" id="customLocationRadio">
+                        <span>تحديد موقع آخر على الخريطة</span>
+                    </label>
+                </div>
+
+                <!-- زر الموقع الحالي -->
+                <div id="currentLocationSection">
+                    <button type="button" class="btn-location" id="getLocationBtn">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                        <span>الحصول على موقعي الحالي</span>
+                    </button>
+                    <div id="currentLocationStatus" class="location-status" style="display: none;"></div>
+                </div>
+
+                <!-- الخريطة -->
+                <div id="mapSection" style="display: none;">
+                    <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;">
+                        انقر على الخريطة لتحديد الموقع
+                    </p>
+                    <div id="map"></div>
+                    <div id="mapLocationStatus" class="location-status" style="display: none;"></div>
+                </div>
+
+                <input type="hidden" name="latitude" id="latitude">
+                <input type="hidden" name="longitude" id="longitude">
+                <input type="hidden" name="locationAddress" id="locationAddress">
+            </div>
+
+            <!-- إرفاق ملف -->
+            <div class="form-group">
+                <label class="form-label">إرفاق ملف (اختياري)</label>
+                <div class="file-upload-wrapper">
+                    <input type="file" name="attachment" id="attachment" accept="image/*,.pdf">
+                    <div class="file-upload-icon">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <div class="file-upload-text">
+                        اضغط أو اسحب ملف هنا<br>
+                        <small>الملفات المسموحة: صور (JPG, PNG, GIF) أو PDF - حد أقصى 5MB</small>
+                    </div>
+                    <div class="file-name" id="fileName"></div>
+                </div>
+            </div>
+
+            <!-- معلومات إضافية -->
+            <div class="form-group">
+                <label class="form-label">معلومات إضافية (اختياري)</label>
+                <textarea name="addInfo" 
+                          class="form-textarea" 
+                          placeholder="أضف أي معلومات إضافية تساعدنا في خدمتك بشكل أفضل"
+                          maxlength="1000"></textarea>
+            </div>
+
+            <button type="submit" class="form-submit">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>إرسال الرسالة</span>
+            </button>
+        </form>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <div class="modal-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h2>تم إرسال رسالتك بنجاح!</h2>
+            <p>شكراً لتواصلك معنا. سيقوم فريق الدعم الفني بالتواصل معك في أقرب وقت ممكن.</p>
+            <button class="modal-btn" onclick="closeSuccessModal()">حسناً</button>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal-overlay" id="errorModal">
+        <div class="modal">
+            <div class="modal-icon" style="background: linear-gradient(135deg, #f44336 0%, #e91e63 100%);">
+                <i class="fa-solid fa-xmark"></i>
+            </div>
+            <h2>حدث خطأ!</h2>
+            <p id="errorMessage">حدث خطأ أثناء إرسال الرسالة. يرجى المحاولة مرة أخرى.</p>
+            <button class="modal-btn" onclick="closeErrorModal()">حسناً</button>
+        </div>
+    </div>
+
+    <script src="/JS/leaflet/leaflet.js"></script>
+    <script src="/JS/location-helper.js"></script>
+    <script src="/JS/support-email.js"></script>
+</body>
+</html>
