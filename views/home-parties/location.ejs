@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="./JS/leaflet/leaflet.css" integrity="sha512-hoalWLoI8r4UszCkZ5kL8vayOGVae1oxXe/2A4AO6J9+580uKHDO3JdHb7NzwwzK5xr/Fs0W40kiNHxM9vyTtQ==" crossorigin="" />
-
 <!-- Location Section -->
 <section class="section" id="location">
     <div class="container">
@@ -81,8 +79,6 @@
     </div>
 </section>
 
-<script src="./JS/leaflet/leaflet.js" integrity="sha512-BB3hKbKWOc9Ez/TAwyWxNXeoV9c1v6FIeYiBieIWkpLjauysF18NzgR1MBNBXf8/KABdlkX68nAhlwcDFLGPCQ==" crossorigin=""></script>
-
 <style>
 .location .main-marker{
     margin: 0;
@@ -111,7 +107,15 @@
 </style>
 
 <script>
-// Location Tabs Functionality
+// انتظر تحميل الصفحة والسكريبتات بالكامل
+document.addEventListener('DOMContentLoaded', function() {
+    // تأكد من تحميل Leaflet
+    if (typeof L === 'undefined') {
+        console.error('❌ Leaflet is not loaded! Check index.ejs');
+        return; // إيقاف التنفيذ
+    }
+
+    // Location Tabs Functionality
 (function() {
     const tabs = document.querySelectorAll('.location-tab');
     const contents = document.querySelectorAll('.location-content');
@@ -156,14 +160,21 @@ let config = {
 let latlng = [32.048, 20.031]
 let zoom = 10
 
+// تأكد من وجود العنصر قبل إنشاء الخريطة
+const zoneMapElement = document.getElementById("zone-map");
+if (!zoneMapElement) {
+    console.error('❌ zone-map element not found!');
+}
+
 const zoneMap = L.map("zone-map", config).setView(latlng, zoom);
 window.zoneMap = zoneMap;
 
-const googleStreets = L.tileLayer('http://{s}.google.com/vt?lyrs=m&x={x}&y={y}&z={z}',{
-    maxZoom: 20,
-    subdomains:['mt0','mt1','mt2','mt3']
+// استخدام OpenStreetMap بدلاً من Google Maps (أفضل للأداء ولا مشاكل HTTPS)
+const zoneStreets = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom: 19,
+    attribution: '© OpenStreetMap contributors'
 });
-googleStreets.addTo(zoneMap)
+zoneStreets.addTo(zoneMap)
 
 let mainMarker = new L.marker(latlng)
 mainMarker.addTo(zoneMap)
@@ -187,7 +198,7 @@ var LeafIcon = L.Icon.extend({
 });
 
 let towerIcon = new LeafIcon({
-    iconUrl: './JS/leaflet/images/signal-tower-2X.png',
+    iconUrl: '/JS/leaflet/images/signal-tower-2X.png',
 })
 
 //values from data base
@@ -226,14 +237,20 @@ zones.forEach(el=>{
 window.zoneDataMarkers = dataMarkers;
 
 // Agent Map Configuration
+const agentMapElement = document.getElementById("agent-map");
+if (!agentMapElement) {
+    console.error('❌ agent-map element not found!');
+}
+
 const agentMap = L.map("agent-map", config).setView(latlng, zoom);
 window.agentMap = agentMap;
 
-const googleLayer = L.tileLayer('http://{s}.google.com/vt?lyrs=m&x={x}&y={y}&z={z}',{
-    maxZoom: 20,
-    subdomains:['mt0','mt1','mt2','mt3']
+// استخدام OpenStreetMap بدلاً من Google Maps
+const agentStreets = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom: 19,
+    attribution: '© OpenStreetMap contributors'
 });
-googleLayer.addTo(agentMap)
+agentStreets.addTo(agentMap)
 
 //values from data base
 const agentData = []
@@ -249,7 +266,7 @@ const agentData = []
 
 // shop marker icon
 let shopIcon = new LeafIcon({
-    iconUrl: './JS/leaflet/images/shop.png',
+    iconUrl: '/JS/leaflet/images/shop.png',
 })
 
 // markers array
@@ -267,4 +284,6 @@ agentData.forEach(el =>{
 })
 
 window.agentMarkers = optationsOnAgentMarker;
+
+}); // نهاية DOMContentLoaded
 </script>
